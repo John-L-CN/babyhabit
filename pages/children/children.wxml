@@ -1,0 +1,123 @@
+<view class="container">
+  <view class="header">
+    <text class="title">我的宝贝们</text>
+    <button class="add-btn" bindtap="showAddChildDialog">
+      <text class="add-icon">+</text>
+      添加宝贝
+    </button>
+  </view>
+
+  <view class="children-list">
+    <view 
+      wx:for="{{children}}" 
+      wx:key="id" 
+      class="child-item {{currentChildId === item.id ? 'active' : ''}}"
+    >
+      <view class="child-info" bindtap="selectChild" data-id="{{item.id}}">
+        <view class="child-avatar">
+          <image wx:if="{{item.avatar && (item.avatar.indexOf('http') === 0 || item.avatar.indexOf('tmp') === 0)}}" src="{{item.avatar}}" class="avatar-image" mode="aspectFill"></image>
+          <text wx:else>{{item.avatar || '👶'}}</text>
+        </view>
+        <view class="child-details">
+          <text class="child-name">{{item.name}}</text>
+          <text class="child-status" wx:if="{{currentChildId === item.id}}">当前选中</text>
+        </view>
+        <view class="check-icon" wx:if="{{currentChildId === item.id}}">✓</view>
+      </view>
+      <view class="child-actions">
+        <button class="action-btn edit-btn" bindtap="showEditDialog" data-child="{{item}}">编辑</button>
+        <button class="action-btn delete-btn" bindtap="deleteChild" data-child="{{item}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{children.length === 0}}">
+    <text>还没有宝贝，快去添加吧～</text>
+  </view>
+
+  <view class="dialog-mask" wx:if="{{showAddDialog}}" bindtap="hideAddChildDialog">
+    <view class="dialog dialog-large" catchtap="stopPropagation">
+      <view class="dialog-title">添加宝贝</view>
+      
+      <view class="avatar-section">
+        <view class="avatar-preview">
+          <view class="preview-avatar">{{newChildAvatar || '👶'}}</view>
+        </view>
+        <view class="avatar-actions">
+          <button class="avatar-btn" bindtap="chooseAvatar" data-type="add">选择头像</button>
+        </view>
+      </view>
+      
+      <view class="avatar-grid" wx:if="{{showAvatarGrid === 'add'}}">
+        <view class="grid-title">选择默认头像</view>
+        <view class="avatars">
+          <view 
+            wx:for="{{defaultAvatars}}" 
+            wx:key="*this" 
+            class="avatar-option {{newChildAvatar === item ? 'selected' : ''}}"
+            bindtap="selectAvatar"
+            data-avatar="{{item}}"
+            data-type="add"
+          >
+            {{item}}
+          </view>
+        </view>
+        <view class="upload-btn" bindtap="uploadAvatar" data-type="add">上传图片</view>
+      </view>
+      
+      <input 
+        class="dialog-input" 
+        placeholder="请输入宝贝名字" 
+        value="{{newChildName}}"
+        bindinput="onNewChildNameInput"
+      />
+      <view class="dialog-actions">
+        <button class="dialog-btn cancel-btn" bindtap="hideAddChildDialog">取消</button>
+        <button class="dialog-btn confirm-btn" bindtap="addChild">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="dialog-mask" wx:if="{{editingChild}}" bindtap="hideEditDialog">
+    <view class="dialog dialog-large" catchtap="stopPropagation">
+      <view class="dialog-title">编辑宝贝</view>
+      
+      <view class="avatar-section">
+        <view class="avatar-preview">
+          <view class="preview-avatar">{{editingAvatar || '👶'}}</view>
+        </view>
+        <view class="avatar-actions">
+          <button class="avatar-btn" bindtap="chooseAvatar" data-type="edit">选择头像</button>
+        </view>
+      </view>
+      
+      <view class="avatar-grid" wx:if="{{showAvatarGrid === 'edit'}}">
+        <view class="grid-title">选择默认头像</view>
+        <view class="avatars">
+          <view 
+            wx:for="{{defaultAvatars}}" 
+            wx:key="*this" 
+            class="avatar-option {{editingAvatar === item ? 'selected' : ''}}"
+            bindtap="selectAvatar"
+            data-avatar="{{item}}"
+            data-type="edit"
+          >
+            {{item}}
+          </view>
+        </view>
+        <view class="upload-btn" bindtap="uploadAvatar" data-type="edit">上传图片</view>
+      </view>
+      
+      <input 
+        class="dialog-input" 
+        placeholder="请输入宝贝名字" 
+        value="{{editingName}}"
+        bindinput="onEditingNameInput"
+      />
+      <view class="dialog-actions">
+        <button class="dialog-btn cancel-btn" bindtap="hideEditDialog">取消</button>
+        <button class="dialog-btn confirm-btn" bindtap="updateChild">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

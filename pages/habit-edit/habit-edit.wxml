@@ -22,6 +22,18 @@
 
   <view class="card form-section">
     <view class="form-item">
+      <text class="form-label">习惯分类</text>
+      <picker mode="selector" range="{{['基础自理', '核心提升']}}" bindchange="onCategoryChange">
+        <view class="picker-display">
+          <text>{{category === 'basic' ? '基础自理' : '核心提升'}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card form-section">
+    <view class="form-item">
       <text class="form-label">积分奖励</text>
       <view class="points-input-wrapper">
         <input class="points-input" type="number" placeholder="请输入积分" value="{{points}}" bindinput="onPointsInput" min="1" max="100" />
@@ -38,6 +50,7 @@
 
   <view class="btn-group">
     <button class="btn btn-secondary" bindtap="cancel">取消</button>
+    <button wx:if="{{habitId}}" class="btn btn-danger" bindtap="deleteHabit">删除</button>
     <button class="btn btn-primary" bindtap="saveHabit">{{habitId ? '保存修改' : '创建习惯'}}</button>
   </view>
 </view>

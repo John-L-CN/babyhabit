@@ -1,116 +1,83 @@
-const util = require('../../utils/util.js')
+const storage = require('../../utils/storage.js')
+const business = require('../../utils/business.js')
 const app = getApp()
 
 Page({
   data: {
     totalPoints: 0,
-    userInfo: {
-      nickname: '宝贝',
-      avatar: null
-    },
-    isLoggedIn: false,
-    loginStatus: '未登录'
+    currentChild: null,
+    children: []
   },
 
   onLoad() {
-    try {
-      this.loadTotalPoints()
-      this.loadUserInfo()
-      this.updateLoginStatus()
-    } catch (e) {
-      console.error('mine onLoad error:', e)
-    }
+    this.loadData()
   },
 
   onShow() {
-    try {
-      this.loadTotalPoints()
-      this.loadUserInfo()
-      this.updateLoginStatus()
-    } catch (e) {
-      console.error('mine onShow error:', e)
-    }
+    this.loadData()
   },
 
-  loadTotalPoints() {
-    try {
-      const totalPoints = util.getTotalPoints()
-      app.globalData.totalPoints = totalPoints
-      this.setData({
-        totalPoints: totalPoints
-      })
-    } catch (e) {
-      console.error('计算总积分失败', e)
-    }
-  },
-
-  loadUserInfo() {
-    const userInfo = util.getUserInfoFromStorage()
-    this.setData({
-      userInfo: userInfo
-    })
-  },
-
-  updateLoginStatus() {
-    const isLoggedIn = app.globalData.isLoggedIn
-    const userId = app.globalData.userId
+  loadData() {
+    const totalPoints = business.getTotalPoints()
+    const currentChild = app.getCurrentChild()
+    const children = storage.getChildren()
     
+    app.globalData.totalPoints = totalPoints
     this.setData({
-      isLoggedIn: isLoggedIn,
-      loginStatus: isLoggedIn ? `已登录 (${userId ? userId.substring(0, 12) + '...' : ''})` : '未登录'
+      totalPoints,
+      currentChild,
+      children
     })
   },
 
-  async handleLogin() {
-    if (this.data.isLoggedIn) {
-      wx.showModal({
-        title: '确认登出',
-        content: '登出后数据将不会同步到服务器，确定要登出吗？',
-        success: (res) => {
-          if (res.confirm) {
-            app.logout()
-            this.updateLoginStatus()
-            wx.showToast({
-              title: '已登出',
-              icon: 'success'
-            })
-          }
-        }
+  openChildManager() {
+    wx.navigateTo({
+      url: '/pages/children/children'
+    })
+  },
+
+  showChildSelector() {
+    const children = this.data.children
+    if (children.length <= 1) {
+      wx.showToast({
+        title: '只有一个宝贝',
+        icon: 'none'
       })
-    } else {
-      wx.showLoading({
-        title: '登录中...',
-        mask: true
-      })
-      
-      try {
-        const success = await app.login()
-        wx.hideLoading()
-        
-        if (success) {
-          this.updateLoginStatus()
+      return
+    }
+
+    const itemList = children.map(child => child.name)
+    itemList.push('管理宝贝')
+
+    wx.showActionSheet({
+      itemList: itemList,
+      success: (res) => {
+        if (res.tapIndex === children.length) {
+          wx.navigateTo({
+            url: '/pages/children/children'
+          })
+        } else {
+          const selectedChild = children[res.tapIndex]
+          storage.setCurrentChildId(selectedChild.id)
+          
+          // 确保新宝贝的数据已初始化
+          storage.ensureChildDataInitialized(selectedChild.id)
+          
+          app.refreshTotalPoints()
+          this.loadData()
           wx.showToast({
-            title: '登录成功',
+            title: `已切换到${selectedChild.name}`,
             icon: 'success'
           })
-          
-          const sync = require('../../utils/sync.js')
-          sync.syncAll().catch(console.error)
-        } else {
-          wx.showToast({
-            title: '登录失败',
-            icon: 'error'
-          })
         }
-      } catch (error) {
-        wx.hideLoading()
-        console.error('登录出错:', error)
-        wx.showToast({
-          title: '登录失败',
-          icon: 'error'
-        })
       }
-    }
+    })
+  },
+
+  goToWishlist() {
+    wx.navigateTo({
+      url: '/pages/wishlist/wishlist'
+    })
   },
 
   menuClick(e) {
@@ -130,7 +97,7 @@ Page({
     } else if (key === 'about') {
       wx.showModal({
         title: '关于',
-        content: '宝贝习惯养成小程序 v1.0.0\n\n帮助宝贝养成良好的习惯，快乐成长！\n\n支持微信登录，数据云端同步',
+        content: '宝贝习惯养成小程序 v2.0.0\n\n帮助宝贝养成良好的习惯，快乐成长！\n\n纯本地运行，数据安全在您手中',
         showCancel: false
       })
     }

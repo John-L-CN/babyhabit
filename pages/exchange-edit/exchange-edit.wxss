@@ -1,121 +1,190 @@
 .container {
-  padding: 20rpx;
+  padding: 30rpx;
+  background-color: #f8f8f8;
+  min-height: 100vh;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
 }
 
 .form-section {
-  margin-bottom: 40rpx;
+  margin-bottom: 0;
 }
 
 .form-item {
-  margin-bottom: 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
 }
 
 .form-item:last-child {
   margin-bottom: 0;
 }
 
-.label {
-  display: block;
+.form-label {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.form-input {
+  padding: 24rpx;
+  border: 2rpx solid #E0E0E0;
+  border-radius: 12rpx;
   font-size: 28rpx;
-  color: #333;
-  margin-bottom: 16rpx;
-  font-weight: 500;
+  background: #FAFAFA;
 }
 
-.input {
-  width: 100%;
-  padding: 0 24rpx;
-  background: #f5f5f5;
+.form-input:focus {
+  border-color: #FF6B6B;
+  background: #FFFFFF;
+}
+
+.textarea {
+  padding: 24rpx;
+  border: 2rpx solid #E0E0E0;
   border-radius: 12rpx;
+  font-size: 28rpx;
+  background: #FAFAFA;
+  min-height: 160rpx;
+  line-height: 1.6;
+}
+
+.textarea:focus {
+  border-color: #FF6B6B;
+  background: #FFFFFF;
+}
+
+.picker-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  border: 2rpx solid #E0E0E0;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  background: #FAFAFA;
+}
+
+.picker-arrow {
   font-size: 32rpx;
-  box-sizing: border-box;
-  height: 96rpx;
-  display: flex;
-  align-items: center;
-}
-
-.icon-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16rpx;
-  margin-bottom: 24rpx;
-}
-
-.icon-item {
-  width: 80rpx;
-  height: 80rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f5f5f5;
-  border-radius: 12rpx;
-  transition: all 0.3s;
-  flex-shrink: 0;
-}
-
-.icon-item.active {
-  background: #4CAF50;
-  transform: scale(1.1);
-}
-
-.icon-emoji {
-  font-size: 40rpx;
-  line-height: 1;
-  text-align: center;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: #999;
 }
 
 .icon-preview {
   display: flex;
   align-items: center;
-  padding: 20rpx;
-  background: #f0f8ff;
+  justify-content: center;
+  width: 160rpx;
+  height: 160rpx;
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.icon-preview-text {
+  font-size: 80rpx;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 20rpx;
+  margin-top: 10rpx;
+}
+
+.icon-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  border: 3rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.icon-item.active {
+  background: #FFF3E0;
+  border-color: #FF6B6B;
+  transform: scale(1.1);
+}
+
+.icon-text {
+  font-size: 40rpx;
+  line-height: 1;
+  text-align: center;
+}
+
+.points-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.points-input {
+  flex: 1;
+  padding: 24rpx;
+  border: 2rpx solid #E0E0E0;
   border-radius: 12rpx;
+  font-size: 28rpx;
+  background: #FAFAFA;
+  text-align: center;
 }
 
-.preview-label {
-  font-size: 26rpx;
-  color: #666;
-  margin-right: 16rpx;
+.points-input:focus {
+  border-color: #FF6B6B;
+  background: #FFFFFF;
 }
 
-.preview-icon {
-  font-size: 48rpx;
+.points-unit {
+  font-size: 28rpx;
+  color: #666666;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.limit-config {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background: #F8F8F8;
+  border-radius: 12rpx;
 }
 
 .btn-group {
   display: flex;
-  flex-direction: column;
-  gap: 20rpx;
+  gap: 24rpx;
+  margin-top: 40rpx;
+  padding-bottom: 40rpx;
 }
 
 .btn {
-  width: 100%;
-  padding: 28rpx;
-  border-radius: 12rpx;
-  font-size: 32rpx;
-  font-weight: 500;
+  flex: 1;
   border: none;
+  border-radius: 50rpx;
+  padding: 28rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.btn-secondary {
+  background: #F0F0F0;
+  color: #333333;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #4CAF50, #45a049);
-  color: white;
-}
-
-.btn-primary:active {
-  opacity: 0.8;
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  color: #FFFFFF;
 }
 
 .btn-danger {
-  background: linear-gradient(135deg, #f44336, #e53935);
-  color: white;
-}
-
-.btn-danger:active {
-  opacity: 0.8;
+  background: linear-gradient(135deg, #f44336 0%, #e53935 100%);
+  color: #FFFFFF;
 }

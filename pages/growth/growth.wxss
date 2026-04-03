@@ -1,6 +1,42 @@
 .container {
-  padding: 20rpx 30rpx;
+  padding: 20rpx;
   padding-bottom: 100rpx;
+}
+
+.child-selector {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 20rpx;
+  padding: 15rpx 20rpx;
+  background: white;
+  border-radius: 15rpx;
+}
+
+.child-selector .child-avatar {
+  font-size: 36rpx;
+  width: 50rpx;
+  height: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.child-selector .child-avatar .avatar-image {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+}
+
+.child-selector .child-name {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.child-selector .child-arrow {
+  font-size: 28rpx;
+  color: #999;
+  margin-left: 5rpx;
 }
 
 .header-section {

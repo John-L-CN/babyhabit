@@ -1,8 +1,11 @@
-const util = require('../../utils/util.js')
+const storage = require('../../utils/storage.js')
+const business = require('../../utils/business.js')
 const app = getApp()
 
 Page({
   data: {
+    currentChild: null,
+    children: [],
     totalCheckCount: 0,
     todayCheckCount: 0,
     currentStreak: 0,
@@ -20,65 +23,153 @@ Page({
   },
 
   onLoad() {
-    try {
-      this.initCalendar()
-      this.loadStats()
-    } catch (e) {
-      console.error('growth onLoad error:', e)
-    }
+    this.initCalendar()
+    this.loadStats()
   },
 
   onShow() {
-    try {
-      this.loadStats()
-    } catch (e) {
-      console.error('growth onShow error:', e)
-    }
+    this.loadStats()
   },
 
   initCalendar() {
-    try {
-      const now = new Date()
-      const year = now.getFullYear()
-      const month = now.getMonth() + 1
-      this.setData({
-        calendarYear: year,
-        calendarMonth: month
-      })
-      this.updateCalendar()
-    } catch (e) {
-      console.error('initCalendar error:', e)
-    }
+    const now = new Date()
+    const year = now.getFullYear()
+    const month = now.getMonth() + 1
+    this.setData({
+      calendarYear: year,
+      calendarMonth: month
+    })
+    this.updateCalendar()
   },
 
   updateCalendar() {
-    try {
-      const calendarData = util.getCalendarData(this.data.calendarYear, this.data.calendarMonth)
-      this.setData({ calendarData })
-    } catch (e) {
-      console.error('updateCalendar error:', e)
-      this.setData({ calendarData: [] })
+    const ctx = business.getCurrentChildContext()
+    if (!ctx) return
+    
+    const year = this.data.calendarYear
+    const month = this.data.calendarMonth
+    
+    const firstDay = new Date(year, month - 1, 1)
+    const lastDay = new Date(year, month, 0)
+    const startWeekDay = firstDay.getDay()
+    const totalDays = lastDay.getDate()
+    
+    const checkRecords = ctx.getData('checkRecords', [])
+    
+    const calendarData = []
+    for (let i = 0; i < startWeekDay; i++) {
+      calendarData.push({ day: '', empty: true })
     }
+    
+    for (let day = 1; day <= totalDays; day++) {
+      const dateStr = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`
+      const dayRecords = checkRecords.filter(r => r.date === dateStr)
+      const hasCheck = dayRecords.length > 0
+      
+      calendarData.push({
+        day,
+        date: dateStr,
+        hasCheck
+      })
+    }
+    
+    this.setData({ calendarData })
   },
 
   loadStats() {
-    try {
-      const totalCheckCount = util.getTotalCheckCount()
-      const todayCheckCount = util.getTodayCheckCount()
-      const currentStreak = util.getCurrentStreak()
-      const totalPoints = util.getTotalPoints()
-      
-      this.setData({
-        totalCheckCount,
-        todayCheckCount,
-        currentStreak,
-        totalPoints
-      })
-      
-      this.updateBadges(totalCheckCount, currentStreak, totalPoints)
-    } catch (e) {
-      console.error('loadStats error:', e)
+    const currentChild = app.getCurrentChild()
+    const children = storage.getChildren()
+    const ctx = business.getCurrentChildContext()
+    if (!ctx) {
+      this.setData({ currentChild, children })
+      return
     }
+    
+    const checkRecords = ctx.getData('checkRecords', [])
+    const habits = ctx.getData('habits', [])
+    
+    const totalCheckCount = checkRecords.length
+    const today = storage.formatDate(new Date())
+    const todayCheckCount = checkRecords.filter(r => r.date === today).length
+    const totalPoints = business.getTotalPoints()
+    
+    const currentStreak = this.calculateStreak(checkRecords)
+    
+    this.setData({
+      currentChild,
+      children,
+      totalCheckCount,
+      todayCheckCount,
+      currentStreak,
+      totalPoints
+    })
+    
+    this.updateBadges(totalCheckCount, currentStreak, totalPoints)
+  },
+
+  showChildSelector() {
+    const children = this.data.children
+    if (children.length <= 1) {
+      wx.showToast({
+        title: '只有一个宝贝',
+        icon: 'none'
+      })
+      return
+    }
+
+    const itemList = children.map(child => child.name)
+    itemList.push('管理宝贝')
+
+    wx.showActionSheet({
+      itemList: itemList,
+      success: (res) => {
+        if (res.tapIndex === children.length) {
+          wx.navigateTo({
+            url: '/pages/children/children'
+          })
+        } else {
+          const selectedChild = children[res.tapIndex]
+          storage.setCurrentChildId(selectedChild.id)
+          
+          // 确保新宝贝的数据已初始化
+          storage.ensureChildDataInitialized(selectedChild.id)
+          
+          app.refreshTotalPoints()
+          this.loadStats()
+          this.updateCalendar()
+          wx.showToast({
+            title: `已切换到${selectedChild.name}`,
+            icon: 'success'
+          })
+        }
+      }
+    })
+  },
+
+  calculateStreak(checkRecords) {
+    if (checkRecords.length === 0) return 0
+    
+    const dates = [...new Set(checkRecords.map(r => r.date))].sort().reverse()
+    if (dates.length === 0) return 0
+    
+    let streak = 0
+    let currentDate = new Date()
+    currentDate.setHours(0, 0, 0, 0)
+    
+    for (let i = 0; i < dates.length; i++) {
+      const checkDate = new Date(dates[i])
+      checkDate.setHours(0, 0, 0, 0)
+      
+      const diffDays = Math.floor((currentDate - checkDate) / (1000 * 60 * 60 * 24))
+      
+      if (diffDays === i) {
+        streak++
+      } else {
+        break
+      }
+    }
+    
+    return streak
   },
 
   updateBadges(totalCheckCount, currentStreak, totalPoints) {

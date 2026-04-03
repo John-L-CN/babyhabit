@@ -1,0 +1,201 @@
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  background-color: #F8F9FA;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.goal-section {
+  margin-bottom: 30rpx;
+}
+
+.goal-card {
+  background: linear-gradient(135deg, #FFE66D, #FFD93D);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  position: relative;
+}
+
+.goal-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50rpx;
+}
+
+.goal-info {
+  flex: 1;
+}
+
+.goal-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.goal-progress-bar {
+  width: 100%;
+  height: 20rpx;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 10rpx;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+}
+
+.progress-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #FF6B6B, #FF8E8E);
+  border-radius: 10rpx;
+  transition: width 0.3s ease;
+}
+
+.goal-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.clear-btn {
+  padding: 10rpx 20rpx;
+  background: white;
+  color: #FF6B6B;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  border: none;
+}
+
+.clear-btn::after {
+  border: none;
+}
+
+.wishlist-section {
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.add-btn {
+  padding: 10rpx 25rpx;
+  background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+  color: white;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  border: none;
+}
+
+.add-btn::after {
+  border: none;
+}
+
+.wishlist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.wishlist-item {
+  background: white;
+  border-radius: 15rpx;
+  padding: 25rpx;
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.wishlist-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4ECDC4, #44A08D);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+}
+
+.wishlist-info {
+  flex: 1;
+}
+
+.wishlist-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5rpx;
+}
+
+.wishlist-progress-bar {
+  width: 100%;
+  height: 20rpx;
+  background: #f0f0f0;
+  border-radius: 10rpx;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+  margin-top: 5rpx;
+}
+
+.wishlist-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.wishlist-actions {
+  display: flex;
+  gap: 10rpx;
+}
+
+.action-btn {
+  padding: 10rpx 20rpx;
+  border-radius: 10rpx;
+  font-size: 24rpx;
+  border: none;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.set-btn {
+  background: #4ECDC4;
+  color: white;
+}
+
+.remove-btn {
+  background: #FF6B6B;
+  color: white;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 100rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+}
+
+.empty-tip text {
+  color: #999;
+  font-size: 28rpx;
+}

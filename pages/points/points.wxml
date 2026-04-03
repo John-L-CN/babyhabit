@@ -1,8 +1,61 @@
 <view class="container">
+  <view class="child-selector" wx:if="{{currentChild}}">
+    <view class="child-avatar">
+      <image wx:if="{{currentChild.avatar && (currentChild.avatar.indexOf('http') === 0 || currentChild.avatar.indexOf('tmp') === 0)}}" src="{{currentChild.avatar}}" class="avatar-image" mode="aspectFill"></image>
+      <text wx:else>{{currentChild.avatar || '👶'}}</text>
+    </view>
+    <text class="child-name">{{currentChild.name}}</text>
+  </view>
+
   <view class="points-header card">
     <view class="points-display">
       <text class="points-label">总积分</text>
       <text class="points-value">{{totalPoints}}</text>
+    </view>
+  </view>
+
+  <view class="time-range-selector card">
+    <view 
+      class="range-btn {{timeRange === 'week' ? 'active' : ''}}"
+      bindtap="switchTimeRange"
+      data-range="week"
+    >
+      本周
+    </view>
+    <view 
+      class="range-btn {{timeRange === 'month' ? 'active' : ''}}"
+      bindtap="switchTimeRange"
+      data-range="month"
+    >
+      本月
+    </view>
+  </view>
+
+  <view class="statistics-section card" wx:if="{{statistics}}">
+    <view class="section-title">积分去向</view>
+    <view class="pie-chart-container">
+      <view class="pie-legend">
+        <view class="legend-item">
+          <view class="legend-color entertainment"></view>
+          <text class="legend-text">吃掉 (娱乐)</text>
+          <text class="legend-points">{{statistics.entertainment}} 分</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-color toys"></view>
+          <text class="legend-text">变成玩具</text>
+          <text class="legend-points">{{statistics.toys}} 分</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-color saved"></view>
+          <text class="legend-text">存起来</text>
+          <text class="legend-points">{{statistics.saved}} 分</text>
+        </view>
+      </view>
+      <view class="pie-visual">
+        <view class="pie-circle" style="background: conic-gradient(#FF6B6B 0deg {{statistics.total > 0 ? (statistics.entertainment / statistics.total * 360) : 0}}deg, #4ECDC4 {{statistics.total > 0 ? (statistics.entertainment / statistics.total * 360) : 0}}deg {{statistics.total > 0 ? ((statistics.entertainment + statistics.toys) / statistics.total * 360) : 0}}deg, #FFE66D {{statistics.total > 0 ? ((statistics.entertainment + statistics.toys) / statistics.total * 360) : 0}}deg 360deg)">
+          <view class="pie-inner-circle"></view>
+        </view>
+      </view>
     </view>
   </view>
 

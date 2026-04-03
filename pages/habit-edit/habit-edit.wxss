@@ -27,6 +27,22 @@
   background: #FFFFFF;
 }
 
+.picker-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  border: 2rpx solid #E0E0E0;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  background: #FAFAFA;
+}
+
+.picker-arrow {
+  font-size: 32rpx;
+  color: #999;
+}
+
 .icon-preview {
   display: flex;
   align-items: center;
@@ -147,5 +163,10 @@
 
 .btn-primary {
   background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  color: #FFFFFF;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
   color: #FFFFFF;
 }

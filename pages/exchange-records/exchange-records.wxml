@@ -1,4 +1,9 @@
 <view class="container">
+  <view class="child-selector" wx:if="{{currentChild}}">
+    <view class="child-avatar">{{currentChild.avatar || '👶'}}</view>
+    <text class="child-name">{{currentChild.name}}</text>
+  </view>
+
   <view class="records-section">
     <view class="section-title card">
       <text>兑换记录</text>

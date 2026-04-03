@@ -1,10 +1,14 @@
-const util = require('../../utils/util.js')
+const storage = require('../../utils/storage.js')
+const business = require('../../utils/business.js')
 const app = getApp()
 
 Page({
   data: {
     totalPoints: 0,
-    pointsRecords: []
+    pointsRecords: [],
+    statistics: null,
+    timeRange: 'week',
+    currentChild: null
   },
 
   onLoad() {
@@ -16,30 +20,38 @@ Page({
   },
 
   loadData() {
-    this.loadTotalPoints()
-    this.loadPointsRecords()
+    const totalPoints = business.getTotalPoints()
+    const ctx = business.getCurrentChildContext()
+    let pointsRecords = []
+    if (ctx) {
+      pointsRecords = ctx.getData('pointsRecords', [])
+    }
+    
+    pointsRecords = pointsRecords.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    
+    const statistics = business.getPointsStatistics(this.data.timeRange)
+    const currentChild = app.getCurrentChild()
+    
+    app.globalData.totalPoints = totalPoints
+    this.setData({
+      totalPoints,
+      pointsRecords,
+      statistics,
+      currentChild
+    })
   },
 
-  loadTotalPoints() {
-    try {
-      const totalPoints = util.getTotalPoints()
-      app.globalData.totalPoints = totalPoints
-      this.setData({
-        totalPoints: totalPoints
-      })
-    } catch (e) {
-      console.error('计算总积分失败', e)
-    }
+  switchTimeRange(e) {
+    const timeRange = e.currentTarget.dataset.range
+    this.setData({ timeRange })
+    this.loadData()
   },
 
-  loadPointsRecords() {
-    try {
-      const records = util.getPointsRecordsSorted()
-      this.setData({
-        pointsRecords: records
-      })
-    } catch (e) {
-      console.error('加载积分记录失败', e)
-    }
+  getRecordTypeClass(type) {
+    return type === 'earn' ? 'earn' : 'spend'
+  },
+
+  getRecordTypeText(type) {
+    return type === 'earn' ? '+' : '-'
   }
 })

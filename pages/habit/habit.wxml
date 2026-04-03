@@ -1,37 +1,106 @@
 <view class="container">
-  <view class="header-info card fade-in">
-    <view class="stats-item">
-      <text class="stats-value">{{habits.length}}</text>
-      <text class="stats-label">习惯总数</text>
+  <view class="child-selector" wx:if="{{currentChild}}" bindtap="showChildSelector">
+    <view class="child-avatar">
+      <image wx:if="{{currentChild.avatar && (currentChild.avatar.indexOf('http') === 0 || currentChild.avatar.indexOf('tmp') === 0)}}" src="{{currentChild.avatar}}" class="avatar-image" mode="aspectFill"></image>
+      <text wx:else>{{currentChild.avatar || '👶'}}</text>
     </view>
-    <view class="stats-divider"></view>
-    <view class="stats-item">
-      <text class="stats-value">{{todayCompleted}}</text>
-      <text class="stats-label">今日完成</text>
+    <text class="child-name">{{currentChild.name}}</text>
+    <text class="child-arrow">›</text>
+  </view>
+
+  <view class="header-card card fade-in">
+    <view class="welcome-section">
+      <text class="greeting">加油，{{currentChild.name}}！💪</text>
+      <text class="sub-greeting">坚持养成好习惯</text>
     </view>
+    
+    <view class="progress-section">
+      <view class="progress-circle">
+        <text class="progress-value">{{todayCompleted}}/{{habits.length}}</text>
+        <text class="progress-label">今日进度</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-card card fade-in" style="animation-delay: 0.1s">
+    <view class="stats-grid">
+      <view class="stat-item">
+        <view class="stat-icon">📋</view>
+        <text class="stat-value">{{habits.length}}</text>
+        <text class="stat-label">习惯总数</text>
+      </view>
+      <view class="stat-item">
+        <view class="stat-icon">✅</view>
+        <text class="stat-value">{{todayCompleted}}</text>
+        <text class="stat-label">今日完成</text>
+      </view>
+      <view class="stat-item">
+        <view class="stat-icon">🏃</view>
+        <text class="stat-value">{{habits.length - todayCompleted}}</text>
+        <text class="stat-label">待完成</text>
+      </view>
+      <view class="stat-item">
+        <view class="stat-icon">🎯</view>
+        <text class="stat-value">{{habits.length > 0 ? Math.round((todayCompleted / habits.length) * 100) : 0}}%</text>
+        <text class="stat-label">完成率</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">📝 我的习惯</text>
   </view>
 
   <view class="habits-list">
-    <view class="habit-card card fade-in" wx:for="{{habits}}" wx:key="id" style="animation-delay: {{index * 0.1}}s">
+    <view 
+      wx:for="{{habits}}" 
+      wx:key="id" 
+      class="habit-card card fade-in {{item.isChecked ? 'completed' : ''}}"
+      style="animation-delay: {{index * 0.1}}s"
+      data-habit="{{item}}"
+      bindtap="toggleHabit"
+    >
       <view class="habit-card-header">
-        <view class="habit-icon-big">{{item.icon}}</view>
+        <view class="habit-icon-wrapper">
+          <view class="habit-icon-bubble {{item.category === 'basic' ? 'basic' : 'core'}}">
+            <text class="habit-icon-emoji">{{item.icon}}</text>
+          </view>
+        </view>
         <view class="habit-card-info">
           <text class="habit-name-big">{{item.name}}</text>
-          <text class="habit-points-big">每次 +{{item.points}} 积分</text>
+          <view class="habit-meta">
+            <text class="habit-points-big">⭐ +{{item.points}} 积分</text>
+            <text class="habit-category-tag {{item.category === 'basic' ? 'basic' : 'core'}}">
+              {{item.category === 'basic' ? '基础' : '核心'}}
+            </text>
+          </view>
         </view>
-        <view class="habit-actions">
-          <view class="action-btn edit-btn" data-id="{{item.id}}" bindtap="editHabit">编辑</view>
-          <view class="action-btn delete-btn" data-id="{{item.id}}" bindtap="deleteHabit">删除</view>
+        <view class="habit-check-icon">
+          <text wx:if="{{item.isChecked}}" class="check-mark">✓</text>
+          <text wx:else class="check-circle"></text>
         </view>
       </view>
-      <view class="habit-streak">
-        <text class="streak-label">连续打卡</text>
-        <text class="streak-value text-primary">{{item.streak}} 天</text>
+      <view class="habit-streak" wx:if="{{item.streak > 0}}">
+        <view class="streak-left">
+          <text class="streak-flame">🔥</text>
+          <text class="streak-label">连续打卡</text>
+        </view>
+        <view class="streak-right">
+          <text class="streak-value">{{item.streak}} <text class="streak-unit">天</text></text>
+        </view>
+      </view>
+      <view class="habit-actions" catchtap="stopPropagation">
+        <view class="action-btn edit-btn" data-habit="{{item}}" bindtap="goToEditHabit">
+          <text>✏️ 编辑</text>
+        </view>
+        <view class="action-btn delete-btn" data-habit="{{item}}" bindtap="deleteHabit">
+          <text>🗑️ 删除</text>
+        </view>
       </view>
     </view>
   </view>
 
-  <view class="add-btn bounce-in" bindtap="addHabit">
+  <view class="add-btn" bindtap="goToAddHabit">
     <text class="add-icon">+</text>
   </view>
 </view>

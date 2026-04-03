@@ -1,95 +1,156 @@
-const util = require('../../utils/util.js')
+const storage = require('../../utils/storage.js')
+const business = require('../../utils/business.js')
+const app = getApp()
 
 Page({
   data: {
     habits: [],
-    todayCompleted: 0
+    todayCompleted: 0,
+    currentChild: null,
+    children: []
   },
 
   onLoad() {
-    this.loadHabits()
+    this.loadData()
   },
 
   onShow() {
-    this.loadHabits()
+    this.loadData()
   },
 
-  getHabitsFromStorage() {
-    try {
-      const habits = wx.getStorageSync('habits')
-      if (habits) {
-        return habits
-      }
-    } catch (e) {
-      console.error('读取习惯数据失败', e)
-    }
-    return []
-  },
-
-  saveHabitsToStorage(habits) {
-    try {
-      wx.setStorageSync('habits', habits)
-    } catch (e) {
-      console.error('保存习惯数据失败', e)
-    }
-  },
-
-  loadHabits() {
-    let habits = this.getHabitsFromStorage()
-    if (habits.length === 0) {
-      habits = [
-        { id: 1, name: '早起刷牙', icon: '🪥', points: 5, streak: 3, createdAt: new Date().toISOString() },
-        { id: 2, name: '整理玩具', icon: '🧸', points: 3, streak: 1, createdAt: new Date().toISOString() },
-        { id: 3, name: '阅读15分钟', icon: '📚', points: 8, streak: 7, createdAt: new Date().toISOString() },
-        { id: 4, name: '按时睡觉', icon: '🌙', points: 10, streak: 0, createdAt: new Date().toISOString() }
-      ]
-      this.saveHabitsToStorage(habits)
-    }
-    this.setData({
-      habits: habits
-    })
+  loadData() {
+    const ctx = business.getCurrentChildContext()
+    if (!ctx) return
+    
+    let habits = ctx.getData('habits', [])
+    
+    // 确保习惯数据已初始化（由 storage.js 处理）
+    storage.ensureChildDataInitialized(ctx.childId)
+    
+    // 重新获取最新数据
+    habits = ctx.getData('habits', [])
+    
+    habits = habits.map(h => ({
+      ...h,
+      isChecked: business.isTodayChecked(h.id),
+      streak: business.getHabitStreak(h.id)
+    }))
+    
+    this.setData({ habits })
+    
+    const currentChild = app.getCurrentChild()
+    const children = storage.getChildren()
+    this.setData({ currentChild, children })
     this.calcTodayCompleted()
   },
 
+  showChildSelector() {
+    const children = this.data.children
+    if (children.length <= 1) {
+      wx.showToast({
+        title: '只有一个宝贝',
+        icon: 'none'
+      })
+      return
+    }
+
+    const itemList = children.map(child => child.name)
+    itemList.push('管理宝贝')
+
+    wx.showActionSheet({
+      itemList: itemList,
+      success: (res) => {
+        if (res.tapIndex === children.length) {
+          wx.navigateTo({
+            url: '/pages/children/children'
+          })
+        } else {
+          const selectedChild = children[res.tapIndex]
+          storage.setCurrentChildId(selectedChild.id)
+          
+          // 确保新宝贝的数据已初始化
+          storage.ensureChildDataInitialized(selectedChild.id)
+          
+          app.refreshTotalPoints()
+          this.loadData()
+          wx.showToast({
+            title: `已切换到${selectedChild.name}`,
+            icon: 'success'
+          })
+        }
+      }
+    })
+  },
+
   calcTodayCompleted() {
-    const todayCompleted = this.data.habits.filter(h => util.isTodayChecked(h.id)).length
+    const todayCompleted = this.data.habits.filter(h => business.isTodayChecked(h.id)).length
     this.setData({
       todayCompleted: todayCompleted
     })
   },
 
-  addHabit() {
+  toggleHabit(e) {
+    const habit = e.currentTarget.dataset.habit
+    const isChecked = business.isTodayChecked(habit.id)
+    
+    if (isChecked) {
+      business.removeCheckRecord(habit.id)
+      wx.showToast({
+        title: '已取消打卡',
+        icon: 'none'
+      })
+    } else {
+      business.addCheckRecord(habit.id, habit.points)
+      wx.showToast({
+        title: `+${habit.points} 积分`,
+        icon: 'success'
+      })
+    }
+    
+    app.refreshTotalPoints()
+    this.loadData()
+  },
+
+  isHabitChecked(habitId) {
+    return business.isTodayChecked(habitId)
+  },
+
+  goToAddHabit() {
     wx.navigateTo({
       url: '/pages/habit-edit/habit-edit'
     })
   },
 
-  editHabit(e) {
-    const id = e.currentTarget.dataset.id
+  goToEditHabit(e) {
+    const habit = e.currentTarget.dataset.habit
     wx.navigateTo({
-      url: `/pages/habit-edit/habit-edit?id=${id}`
+      url: `/pages/habit-edit/habit-edit?id=${habit.id}`
     })
   },
 
   deleteHabit(e) {
-    const id = e.currentTarget.dataset.id
-    const that = this
+    const habit = e.currentTarget.dataset.habit
     wx.showModal({
-      title: '删除习惯',
-      content: '确定要删除这个习惯吗？',
-      confirmText: '删除',
-      confirmColor: '#FF6B6B',
-      success(res) {
+      title: '确认删除',
+      content: `确定要删除「${habit.name}」这个习惯吗？`,
+      success: (res) => {
         if (res.confirm) {
-          let habits = that.data.habits.filter(h => h.id !== id)
-          that.setData({
-            habits: habits
+          const ctx = business.getCurrentChildContext()
+          if (ctx) {
+            let habits = ctx.getData('habits', [])
+            habits = habits.filter(h => h.id !== habit.id)
+            ctx.setData('habits', habits)
+          }
+          wx.showToast({
+            title: '删除成功！',
+            icon: 'success'
           })
-          that.saveHabitsToStorage(habits)
-          that.calcTodayCompleted()
-          util.showToast('删除成功')
+          this.loadData()
         }
       }
     })
+  },
+
+  stopPropagation() {
   }
 })

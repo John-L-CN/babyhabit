@@ -1,16 +1,11 @@
 <view class="container">
-  <view class="user-info card">
-    <view class="user-avatar">
-      <image wx:if="{{userInfo.avatar}}" class="avatar-img" src="{{userInfo.avatar}}" mode="aspectFill"></image>
-      <text wx:else class="avatar-text">{{userInfo.nickname[0]}}</text>
+  <view class="child-selector" wx:if="{{currentChild}}" bindtap="openChildManager">
+    <view class="child-avatar">
+      <image wx:if="{{currentChild.avatar && (currentChild.avatar.indexOf('http') === 0 || currentChild.avatar.indexOf('tmp') === 0)}}" src="{{currentChild.avatar}}" class="avatar-image" mode="aspectFill"></image>
+      <text wx:else>{{currentChild.avatar || '👶'}}</text>
     </view>
-    <view class="user-detail">
-      <text class="user-name">{{userInfo.nickname}}</text>
-      <text class="user-desc">{{loginStatus}}</text>
-    </view>
-    <view class="login-btn" bindtap="handleLogin">
-      <text class="login-text">{{isLoggedIn ? '登出' : '登录'}}</text>
-    </view>
+    <text class="child-name">{{currentChild.name}}</text>
+    <text class="child-arrow">›</text>
   </view>
 
   <view class="points-card card">
@@ -23,14 +18,18 @@
     </view>
   </view>
 
-  <view class="menu-list">
-    <view class="menu-item card" bindtap="menuClick" data-key="points">
-      <view class="menu-left">
-        <text class="menu-icon">💰</text>
-        <text class="menu-title">积分记录</text>
-      </view>
-      <text class="menu-arrow">›</text>
+  <view class="quick-actions">
+    <view class="quick-action card" bindtap="goToWishlist">
+      <text class="quick-icon">🎯</text>
+      <text class="quick-title">心愿单</text>
     </view>
+    <view class="quick-action card" bindtap="menuClick" data-key="points">
+      <text class="quick-icon">💰</text>
+      <text class="quick-title">积分记录</text>
+    </view>
+  </view>
+
+  <view class="menu-list">
     <view class="menu-item card" bindtap="menuClick" data-key="exchange">
       <view class="menu-left">
         <text class="menu-icon">🎁</text>
@@ -55,6 +54,6 @@
   </view>
 
   <view class="version-info">
-    <text class="version-text">版本 1.0.0</text>
+    <text class="version-text">版本 2.0.0</text>
   </view>
 </view>

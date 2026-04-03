@@ -440,11 +440,14 @@ const updateUserAvatar = (avatar) => {
 
 const resetAllData = () => {
   try {
-    wx.removeStorageSync('checkRecords')
-    wx.removeStorageSync('pointsRecords')
-    wx.removeStorageSync('exchangeItems')
-    wx.removeStorageSync('exchangeRecords')
-    wx.removeStorageSync('habits')
+    // 清空所有本地数据（包括多宝贝隔离数据）
+    wx.clearStorageSync()
+    try {
+      // 立即重建默认宝贝，避免 reLaunch 后出现“无当前宝贝”的空态
+      const storage = require('./storage.js')
+      storage.initializeApp()
+    } catch (e) {
+    }
     return true
   } catch (e) {
     console.error('重置数据失败', e)

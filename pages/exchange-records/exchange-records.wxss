@@ -127,3 +127,22 @@
   border-radius: 20rpx;
   font-size: 24rpx;
 }
+
+.child-selector {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 20rpx;
+  padding: 15rpx 20rpx;
+  background: white;
+  border-radius: 15rpx;
+}
+
+.child-selector .child-avatar {
+  font-size: 36rpx;
+}
+
+.child-selector .child-name {
+  font-size: 26rpx;
+  color: #666;
+}

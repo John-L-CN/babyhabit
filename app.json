@@ -9,7 +9,10 @@
     "pages/growth/growth",
     "pages/mine/mine",
     "pages/points/points",
-    "pages/settings/settings"
+    "pages/settings/settings",
+    "pages/children/children",
+    "pages/wishlist/wishlist",
+    "pages/goal/goal"
   ],
   "window": {
     "backgroundTextStyle": "light",

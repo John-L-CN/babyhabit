@@ -1,47 +1,171 @@
 <view class="container">
+  <view class="child-selector" wx:if="{{currentChild}}" bindtap="showChildSelector">
+    <view class="child-avatar">
+      <image wx:if="{{currentChild.avatar && (currentChild.avatar.indexOf('http') === 0 || currentChild.avatar.indexOf('tmp') === 0)}}" src="{{currentChild.avatar}}" class="avatar-image" mode="aspectFill"></image>
+      <text wx:else>{{currentChild.avatar || '👶'}}</text>
+    </view>
+    <text class="child-name">{{currentChild.name}}</text>
+    <text class="child-arrow">›</text>
+  </view>
+
   <view class="points-banner card">
     <view class="banner-left">
       <text class="banner-label">可用积分</text>
       <text class="banner-points">{{totalPoints}}</text>
     </view>
     <view class="banner-right">
-      <text class="banner-tip">积分多多，奖励多多！</text>
+      <text class="wishlist-btn" bindtap="goToWishlist">心愿单 ›</text>
+    </view>
+  </view>
+
+  <view class="goal-section card" wx:if="{{goalProgress}}">
+    <view class="section-title">🎯 当前目标</view>
+    <view class="goal-card">
+      <view class="goal-icon">{{goalProgress.itemIcon}}</view>
+      <view class="goal-info">
+        <view class="goal-name">{{goalProgress.itemName}}</view>
+        <view class="goal-progress-bar">
+          <view class="progress-inner" style="width: {{goalProgress.percentage}}%"></view>
+        </view>
+        <view class="goal-text">{{goalProgress.currentPoints}} / {{goalProgress.targetPoints}} 积分</view>
+      </view>
     </view>
   </view>
 
   <view class="section-header">
     <text class="section-title">兑换商城</text>
-    <view class="header-buttons">
-      <text class="records-btn" bindtap="goToRecords">记录</text>
-      <text class="manage-btn" bindtap="toggleManageMode">{{isManageMode ? '完成' : '管理'}}</text>
+    <text class="records-btn" bindtap="goToRecords">记录</text>
+  </view>
+
+  <view class="category-section">
+    <view class="category-title">日常娱乐</view>
+    <view class="exchange-grid">
+      <view 
+        class="exchange-item card {{!item.canPurchase ? 'disabled' : ''}} {{item.locked ? 'locked' : ''}} {{item.soldOut ? 'sold-out' : ''}}" 
+        wx:for="{{exchangeItems}}" 
+        wx:key="id"
+        wx:if="{{item.category === 'daily_entertainment'}}"
+        data-item="{{item}}"
+      >
+        <view class="item-main" bindtap="exchangeItem" data-item="{{item}}">
+          <view class="item-icon">{{item.icon}}</view>
+          <text class="item-name">{{item.name}}</text>
+          <view class="item-points">
+            <text class="points-num text-primary">{{item.points}}</text>
+            <text class="points-unit">积分</text>
+          </view>
+          <view class="status-tag" wx:if="{{item.locked}}">🔒 需解锁</view>
+          <view class="status-tag" wx:elif="{{item.soldOut}}">已售罄</view>
+        </view>
+        <view class="item-actions">
+          <view class="wishlist-toggle" catchtap="toggleWishlist" data-item="{{item}}">
+            <text>{{item.inWishlist ? '❤️' : '🤍'}}</text>
+          </view>
+          <view class="action-mini edit-mini" catchtap="goToEditItem" data-item="{{item}}">
+            <text>✏️</text>
+          </view>
+        </view>
+      </view>
     </view>
   </view>
 
-  <view class="exchange-grid">
-    <view class="exchange-item card {{isManageMode ? 'manage-mode' : ''}}" wx:for="{{exchangeItems}}" wx:key="id" data-id="{{item.id}}">
-      <view wx:if="{{isManageMode}}" class="item-main">
-        <view class="edit-btn" bindtap="editItem" data-id="{{item.id}}">
-          <text class="edit-icon">✏️</text>
+  <view class="category-section">
+    <view class="category-title">高耗奢侈品</view>
+    <view class="exchange-grid">
+      <view 
+        class="exchange-item card {{!item.canPurchase ? 'disabled' : ''}} {{item.locked ? 'locked' : ''}} {{item.soldOut ? 'sold-out' : ''}}" 
+        wx:for="{{exchangeItems}}" 
+        wx:key="id"
+        wx:if="{{item.category === 'luxury'}}"
+        data-item="{{item}}"
+      >
+        <view class="item-main" bindtap="exchangeItem" data-item="{{item}}">
+          <view class="item-icon">{{item.icon}}</view>
+          <text class="item-name">{{item.name}}</text>
+          <view class="item-points">
+            <text class="points-num text-primary">{{item.points}}</text>
+            <text class="points-unit">积分</text>
+          </view>
+          <view class="status-tag" wx:if="{{item.locked}}">🔒 需解锁</view>
+          <view class="status-tag" wx:elif="{{item.soldOut}}">已售罄</view>
         </view>
-        <view class="item-icon">{{item.icon}}</view>
-        <text class="item-name">{{item.name}}</text>
-        <view class="item-points">
-          <text class="points-num text-primary">{{item.points}}</text>
-          <text class="points-unit">积分</text>
-        </view>
-      </view>
-      <view wx:else class="item-main" bindtap="exchangeItem" data-id="{{item.id}}">
-        <view class="item-icon">{{item.icon}}</view>
-        <text class="item-name">{{item.name}}</text>
-        <view class="item-points">
-          <text class="points-num text-primary">{{item.points}}</text>
-          <text class="points-unit">积分</text>
+        <view class="item-actions">
+          <view class="wishlist-toggle" catchtap="toggleWishlist" data-item="{{item}}">
+            <text>{{item.inWishlist ? '❤️' : '🤍'}}</text>
+          </view>
+          <view class="action-mini edit-mini" catchtap="goToEditItem" data-item="{{item}}">
+            <text>✏️</text>
+          </view>
         </view>
       </view>
     </view>
   </view>
 
-  <view class="add-btn" bindtap="addExchange">
+  <view class="category-section">
+    <view class="category-title">周末大活动</view>
+    <view class="exchange-grid">
+      <view 
+        class="exchange-item card {{!item.canPurchase ? 'disabled' : ''}} {{item.locked ? 'locked' : ''}} {{item.soldOut ? 'sold-out' : ''}}" 
+        wx:for="{{exchangeItems}}" 
+        wx:key="id"
+        wx:if="{{item.category === 'weekend_activity'}}"
+        data-item="{{item}}"
+      >
+        <view class="item-main" bindtap="exchangeItem" data-item="{{item}}">
+          <view class="item-icon">{{item.icon}}</view>
+          <text class="item-name">{{item.name}}</text>
+          <view class="item-points">
+            <text class="points-num text-primary">{{item.points}}</text>
+            <text class="points-unit">积分</text>
+          </view>
+          <view class="status-tag" wx:if="{{item.locked}}">🔒 需解锁</view>
+          <view class="status-tag" wx:elif="{{item.soldOut}}">已售罄</view>
+        </view>
+        <view class="item-actions">
+          <view class="wishlist-toggle" catchtap="toggleWishlist" data-item="{{item}}">
+            <text>{{item.inWishlist ? '❤️' : '🤍'}}</text>
+          </view>
+          <view class="action-mini edit-mini" catchtap="goToEditItem" data-item="{{item}}">
+            <text>✏️</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="category-section">
+    <view class="category-title">实物玩具</view>
+    <view class="exchange-grid">
+      <view 
+        class="exchange-item card {{!item.canPurchase ? 'disabled' : ''}} {{item.locked ? 'locked' : ''}} {{item.soldOut ? 'sold-out' : ''}}" 
+        wx:for="{{exchangeItems}}" 
+        wx:key="id"
+        wx:if="{{item.category === 'toy'}}"
+        data-item="{{item}}"
+      >
+        <view class="item-main" bindtap="exchangeItem" data-item="{{item}}">
+          <view class="item-icon">{{item.icon}}</view>
+          <text class="item-name">{{item.name}}</text>
+          <view class="item-points">
+            <text class="points-num text-primary">{{item.points}}</text>
+            <text class="points-unit">积分</text>
+          </view>
+          <view class="status-tag" wx:if="{{item.locked}}">🔒 需解锁</view>
+          <view class="status-tag" wx:elif="{{item.soldOut}}">已售罄</view>
+        </view>
+        <view class="item-actions">
+          <view class="wishlist-toggle" catchtap="toggleWishlist" data-item="{{item}}">
+            <text>{{item.inWishlist ? '❤️' : '🤍'}}</text>
+          </view>
+          <view class="action-mini edit-mini" catchtap="goToEditItem" data-item="{{item}}">
+            <text>✏️</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-btn" bindtap="goToAddItem">
     <text class="add-icon">+</text>
   </view>
 </view>

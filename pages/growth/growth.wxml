@@ -1,7 +1,16 @@
 <view class="container">
+  <view class="child-selector" wx:if="{{currentChild}}" bindtap="showChildSelector">
+    <view class="child-avatar">
+      <image wx:if="{{currentChild.avatar && (currentChild.avatar.indexOf('http') === 0 || currentChild.avatar.indexOf('tmp') === 0)}}" src="{{currentChild.avatar}}" class="avatar-image" mode="aspectFill"></image>
+      <text wx:else>{{currentChild.avatar || '👶'}}</text>
+    </view>
+    <text class="child-name">{{currentChild.name}}</text>
+    <text class="child-arrow">›</text>
+  </view>
+
   <view class="header-section">
     <view class="greeting">
-      <text class="greeting-text">宝贝真棒！🎉</text>
+      <text class="greeting-text">{{currentChild.name}}真棒！🎉</text>
     </view>
   </view>
 
@@ -68,18 +77,14 @@
     </view>
     <view class="calendar-days">
       <view 
-        class="day {{item.isEmpty ? 'empty' : ''}} {{item.isToday ? 'today' : ''}} {{item.isChecked ? 'checked' : ''}}" 
+        class="day {{item.empty ? 'empty' : ''}} {{item.hasCheck ? 'checked' : ''}}" 
         wx:for="{{calendarData}}" 
         wx:key="index"
       >
-        <text wx:if="{{!item.isEmpty}}">{{item.day}}</text>
+        <text wx:if="{{!item.empty}}">{{item.day}}</text>
       </view>
     </view>
     <view class="calendar-legend">
-      <view class="legend-item">
-        <view class="legend-dot today"></view>
-        <text class="legend-text">今天</text>
-      </view>
       <view class="legend-item">
         <view class="legend-dot checked"></view>
         <text class="legend-text">已打卡</text>

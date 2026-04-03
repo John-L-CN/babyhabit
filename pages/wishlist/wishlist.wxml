@@ -1,0 +1,62 @@
+<view class="container">
+  <view class="goal-section" wx:if="{{goalProgress}}">
+    <view class="section-title">🎯 当前目标</view>
+    <view class="goal-card">
+      <view class="goal-icon">{{goalProgress.itemIcon}}</view>
+      <view class="goal-info">
+        <view class="goal-name">{{goalProgress.itemName}}</view>
+        <view class="goal-progress-bar">
+          <view class="progress-inner" style="width: {{goalProgress.percentage}}%"></view>
+        </view>
+        <view class="goal-text">{{goalProgress.currentPoints}} / {{goalProgress.targetPoints}} 积分</view>
+      </view>
+      <button class="clear-btn" bindtap="clearGoal">取消目标</button>
+    </view>
+  </view>
+
+  <view class="wishlist-section">
+    <view class="section-header">
+      <view class="section-title">📋 我的心愿单</view>
+      <button class="add-btn" bindtap="goToExchange">去商城</button>
+    </view>
+
+    <view class="wishlist-list">
+      <view 
+        wx:for="{{wishlist}}" 
+        wx:key="id" 
+        class="wishlist-item"
+      >
+        <view class="wishlist-icon">{{item.itemIcon}}</view>
+        <view class="wishlist-info">
+          <view class="wishlist-name">{{item.itemName}}</view>
+          <view class="wishlist-progress-bar">
+            <view class="progress-inner" style="width: {{item.percentage}}%"></view>
+          </view>
+          <view class="wishlist-text">{{item.currentPoints}} / {{item.targetPoints}} 积分 ({{item.percentage}}%)</view>
+        </view>
+        <view class="wishlist-actions">
+          <button 
+            class="action-btn set-btn" 
+            wx:if="{{!currentGoal || currentGoal.wishlistItemId !== item.id}}"
+            bindtap="setAsGoal" 
+            data-id="{{item.id}}"
+          >
+            设为目标
+          </button>
+          <button 
+            class="action-btn remove-btn" 
+            bindtap="removeFromWishlist" 
+            data-id="{{item.id}}"
+          >
+            移除
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-tip" wx:if="{{wishlist.length === 0 && !goalProgress}}">
+      <view class="empty-icon">🎁</view>
+      <text>还没有心愿，快去商城挑选吧～</text>
+    </view>
+  </view>
+</view>

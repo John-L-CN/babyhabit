@@ -1,7 +1,16 @@
 <view class="container">
+  <view class="child-selector" wx:if="{{currentChild}}" bindtap="showChildSelector">
+    <view class="child-avatar">
+      <image wx:if="{{currentChild.avatar && currentChild.avatar.indexOf('http') === 0 || currentChild.avatar && currentChild.avatar.indexOf('tmp') === 0}}" src="{{currentChild.avatar}}" class="avatar-image" mode="aspectFill"></image>
+      <text wx:else>{{currentChild.avatar || '👶'}}</text>
+    </view>
+    <text class="child-name">{{currentChild.name}}</text>
+    <text class="child-arrow">›</text>
+  </view>
+
   <view class="header-card card fade-in">
     <view class="welcome">
-      <text class="greeting">你好，{{nickname}}！</text>
+      <text class="greeting">你好，{{currentChild.name}}！</text>
       <text class="date">{{currentDate}}</text>
     </view>
     <view class="points-summary">
@@ -12,20 +21,34 @@
     </view>
   </view>
 
+  <view class="goal-section card fade-in" wx:if="{{goalProgress}}">
+    <view class="section-title">🎯 当前目标</view>
+    <view class="goal-card">
+      <view class="goal-icon">{{goalProgress.itemIcon}}</view>
+      <view class="goal-info">
+        <view class="goal-name">{{goalProgress.itemName}}</view>
+        <view class="goal-progress-bar">
+          <view class="progress-inner" style="width: {{goalProgress.percentage}}%"></view>
+        </view>
+        <view class="goal-text">{{goalProgress.currentPoints}} / {{goalProgress.targetPoints}} 积分</view>
+      </view>
+    </view>
+  </view>
+
   <view class="today-habits card fade-in">
     <view class="section-header">
       <text class="section-title">今日打卡</text>
       <text class="section-more" bindtap="goToHabit">查看全部</text>
     </view>
     <view class="habits-list">
-      <view class="habit-item {{item.checked ? 'checked' : ''}}" wx:for="{{todayHabits}}" wx:key="id">
+      <view class="habit-item {{item.isChecked ? 'checked' : ''}}" wx:for="{{todayHabits}}" wx:key="id" bindtap="toggleCheck" data-habit="{{item}}">
         <view class="habit-icon">{{item.icon}}</view>
         <view class="habit-info">
           <text class="habit-name">{{item.name}}</text>
           <text class="habit-points">+{{item.points}}积分</text>
         </view>
-        <view class="habit-check {{item.checked ? 'checked' : ''}} {{checkingId === item.id ? 'checking' : ''}}" bindtap="toggleCheck" data-id="{{item.id}}">
-          <text wx:if="{{item.checked}}">✓</text>
+        <view class="habit-check {{item.isChecked ? 'checked' : ''}}">
+          <text wx:if="{{item.isChecked}}">✓</text>
         </view>
       </view>
     </view>
@@ -40,11 +63,15 @@
   <view class="quick-actions">
     <view class="action-card card fade-in" bindtap="goToHabit">
       <view class="action-icon float-animation">📝</view>
-      <text class="action-title">添加习惯</text>
+      <text class="action-title">查看习惯</text>
     </view>
     <view class="action-card card fade-in" bindtap="goToExchange" style="animation-delay: 0.1s">
       <view class="action-icon float-animation" style="animation-delay: 0.5s">🎁</view>
       <text class="action-title">兑换奖励</text>
+    </view>
+    <view class="action-card card fade-in" bindtap="goToWishlist" style="animation-delay: 0.2s">
+      <view class="action-icon float-animation" style="animation-delay: 1s">🎯</view>
+      <text class="action-title">心愿单</text>
     </view>
   </view>
 </view>

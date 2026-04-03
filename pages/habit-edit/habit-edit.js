@@ -1,4 +1,5 @@
-const util = require('../../utils/util.js')
+const storage = require('../../utils/storage.js')
+const business = require('../../utils/business.js')
 
 const iconOptions = [
   '🪥', '🧸', '📚', '🌙', '☀️', '🏃', '🎨', 
@@ -13,42 +14,27 @@ Page({
     name: '',
     icon: '🪥',
     points: 5,
+    category: 'basic',
     iconOptions: iconOptions
   },
 
   onLoad(options) {
     if (options.id) {
-      const id = parseInt(options.id)
-      const habits = this.getHabitsFromStorage()
-      const habit = habits.find(h => h.id === id)
-      if (habit) {
-        this.setData({
-          habitId: id,
-          name: habit.name,
-          icon: habit.icon,
-          points: habit.points
-        })
+      const id = options.id
+      const ctx = business.getCurrentChildContext()
+      if (ctx) {
+        const habits = ctx.getData('habits', [])
+        const habit = habits.find(h => h.id === id)
+        if (habit) {
+          this.setData({
+            habitId: id,
+            name: habit.name,
+            icon: habit.icon,
+            points: habit.points,
+            category: habit.category || 'basic'
+          })
+        }
       }
-    }
-  },
-
-  getHabitsFromStorage() {
-    try {
-      const habits = wx.getStorageSync('habits')
-      if (habits) {
-        return habits
-      }
-    } catch (e) {
-      console.error('读取习惯数据失败', e)
-    }
-    return []
-  },
-
-  saveHabitsToStorage(habits) {
-    try {
-      wx.setStorageSync('habits', habits)
-    } catch (e) {
-      console.error('保存习惯数据失败', e)
     }
   },
 
@@ -70,6 +56,12 @@ Page({
     }
   },
 
+  onCategoryChange(e) {
+    this.setData({
+      category: e.detail.value
+    })
+  },
+
   onIconSelect(e) {
     const index = e.currentTarget.dataset.index
     this.setData({
@@ -84,16 +76,31 @@ Page({
 
   saveHabit() {
     if (!this.data.name.trim()) {
-      util.showToast('请输入习惯名称')
+      wx.showToast({
+        title: '请输入习惯名称',
+        icon: 'none'
+      })
       return
     }
     const points = parseInt(this.data.points)
     if (!points || points < 1) {
-      util.showToast('积分值至少为1')
+      wx.showToast({
+        title: '积分值至少为1',
+        icon: 'none'
+      })
       return
     }
 
-    let habits = this.getHabitsFromStorage()
+    const ctx = business.getCurrentChildContext()
+    if (!ctx) {
+      wx.showToast({
+        title: '请先选择孩子',
+        icon: 'none'
+      })
+      return
+    }
+
+    let habits = ctx.getData('habits', [])
     
     if (this.data.habitId) {
       const index = habits.findIndex(h => h.id === this.data.habitId)
@@ -102,25 +109,60 @@ Page({
           ...habits[index],
           name: this.data.name,
           icon: this.data.icon,
-          points: this.data.points
+          points: this.data.points,
+          category: this.data.category,
+          updatedAt: new Date().toISOString()
         }
-        util.showToast('修改成功')
+        wx.showToast({
+          title: '修改成功',
+          icon: 'success'
+        })
       }
     } else {
-      const newId = habits.length > 0 ? Math.max(...habits.map(h => h.id)) + 1 : 1
+      const newId = `habit_${Date.now()}`
       habits.push({
         id: newId,
         name: this.data.name,
         icon: this.data.icon,
         points: this.data.points,
-        streak: 0,
-        createdAt: new Date().toISOString()
+        category: this.data.category,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
       })
-      util.showToast('创建成功')
+      wx.showToast({
+        title: '创建成功',
+        icon: 'success'
+      })
     }
 
-    this.saveHabitsToStorage(habits)
+    ctx.setData('habits', habits)
     wx.navigateBack()
+  },
+
+  deleteHabit() {
+    if (!this.data.habitId) return
+
+    wx.showModal({
+      title: '确认删除',
+      content: '确定要删除这个习惯吗？',
+      success: (res) => {
+        if (res.confirm) {
+          const ctx = business.getCurrentChildContext()
+          if (ctx) {
+            let habits = ctx.getData('habits', [])
+            habits = habits.filter(h => h.id !== this.data.habitId)
+            ctx.setData('habits', habits)
+          }
+          wx.showToast({
+            title: '删除成功！',
+            icon: 'success'
+          })
+          setTimeout(() => {
+            wx.navigateBack()
+          }, 1500)
+        }
+      }
+    })
   },
 
   cancel() {
