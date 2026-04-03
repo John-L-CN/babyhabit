@@ -26,13 +26,15 @@
         wx:key="id" 
         class="wishlist-item"
       >
-        <view class="wishlist-icon">{{item.itemIcon}}</view>
-        <view class="wishlist-info">
-          <view class="wishlist-name">{{item.itemName}}</view>
-          <view class="wishlist-progress-bar">
-            <view class="progress-inner" style="width: {{item.percentage}}%"></view>
+        <view class="wishlist-item-row">
+          <view class="wishlist-icon">{{item.itemIcon}}</view>
+          <view class="wishlist-info">
+            <view class="wishlist-name">{{item.itemName}}</view>
+            <view class="wishlist-progress-bar">
+              <view class="progress-inner" style="width: {{item.percentage}}%"></view>
+            </view>
+            <view class="wishlist-text">{{item.currentPoints}} / {{item.targetPoints}} 积分 ({{item.percentage}}%)</view>
           </view>
-          <view class="wishlist-text">{{item.currentPoints}} / {{item.targetPoints}} 积分 ({{item.percentage}}%)</view>
         </view>
         <view class="wishlist-actions">
           <button 

@@ -109,6 +109,7 @@
   border-radius: 16rpx;
   border: 3rpx solid transparent;
   transition: all 0.2s;
+  overflow: hidden;
 }
 
 .icon-item.active {

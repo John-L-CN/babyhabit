@@ -479,7 +479,9 @@ const getGoalProgress = () => {
     currentPoints: totalPoints,
     targetPoints: currentGoal.targetPoints,
     percentage,
-    estimatedDays: estimatedDays > 0 ? estimatedDays : null
+    estimatedDays: estimatedDays > 0 ? estimatedDays : null,
+    itemName: currentGoal.itemName,
+    itemIcon: currentGoal.itemIcon
   }
 }
 

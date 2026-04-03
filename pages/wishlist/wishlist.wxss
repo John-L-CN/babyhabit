@@ -86,9 +86,13 @@
 
 .section-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 15rpx;
   margin-bottom: 20rpx;
+}
+
+.section-title {
+  white-space: nowrap;
 }
 
 .add-btn {
@@ -114,6 +118,12 @@
   background: white;
   border-radius: 15rpx;
   padding: 25rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.wishlist-item-row {
   display: flex;
   align-items: center;
   gap: 15rpx;
@@ -159,6 +169,7 @@
 .wishlist-actions {
   display: flex;
   gap: 10rpx;
+  justify-content: flex-end;
 }
 
 .action-btn {
