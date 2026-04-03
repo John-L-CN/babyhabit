@@ -108,9 +108,243 @@ function getUserDataPath(userId, dataType) {
   return `${userId}_${dataType}`;
 }
 
+function getDefaultHabits() {
+  const now = new Date();
+  return [
+    {
+      id: 'habit_brush_teeth',
+      attendanceRequired: true,
+      name: '自己刷牙',
+      icon: '🦷',
+      points: 4,
+      category: 'basic',
+      frequency: 'daily',
+      maxPerDay: 1,
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'habit_tidy_toys',
+      attendanceRequired: true,
+      name: '整理玩具',
+      icon: '🧸',
+      points: 4,
+      category: 'basic',
+      frequency: 'daily',
+      maxPerDay: 1,
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'habit_sleep_on_time',
+      attendanceRequired: true,
+      name: '按时睡觉',
+      icon: '😴',
+      points: 6,
+      category: 'core',
+      frequency: 'daily',
+      maxPerDay: 1,
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'habit_learn_english',
+      attendanceRequired: true,
+      name: '学英语',
+      icon: '📚',
+      points: 6,
+      category: 'core',
+      frequency: 'daily',
+      maxPerDay: 1,
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'habit_no_crying',
+      attendanceRequired: false,
+      name: '今日不哭',
+      icon: '😊',
+      points: 2,
+      category: 'basic',
+      frequency: 'daily',
+      maxPerDay: 1,
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    }
+  ];
+}
+
+function getDefaultExchangeItems() {
+  const now = new Date();
+  return [
+    {
+      id: 'item_park',
+      name: '去公园玩',
+      icon: '🌳',
+      points: 10,
+      category: 'daily_entertainment',
+      purchaseLimit: null,
+      unlockRequirement: null,
+      description: '约10元成本。最便宜的消遣，鼓励户外活动。',
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'item_game_device',
+      name: '玩1次娱乐设备',
+      icon: '🎮',
+      points: 20,
+      category: 'daily_entertainment',
+      purchaseLimit: null,
+      unlockRequirement: null,
+      description: '约20元成本。碎片化娱乐。',
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'item_new_book',
+      name: '买新绘本',
+      icon: '📖',
+      points: 30,
+      category: 'weekend_activity',
+      purchaseLimit: null,
+      unlockRequirement: null,
+      description: '精神食粮，性价比故意设定得比"糖"高。',
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'item_amusement_park',
+      name: '去游乐园',
+      icon: '🎡',
+      points: 40,
+      category: 'weekend_activity',
+      purchaseLimit: null,
+      unlockRequirement: null,
+      description: '约40元成本。周末主要大活。',
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'item_watch_tv',
+      name: '看电视 (30分钟)',
+      icon: '📺',
+      points: 45,
+      category: 'daily_entertainment',
+      purchaseLimit: { type: 'weekly', count: 2 },
+      unlockRequirement: null,
+      description: '价格极高！旨在大幅挤压看电视的时间。',
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'item_candy',
+      name: '吃一颗糖',
+      icon: '🍬',
+      points: 30,
+      category: 'luxury',
+      purchaseLimit: { type: 'weekly', count: 1 },
+      unlockRequirement: 'this_week_full_attendance',
+      description: '需满足"本周打卡全勤"才可兑换。',
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'item_supermarket_snacks',
+      name: '超市零食自由行',
+      icon: '🛒',
+      points: 80,
+      category: 'luxury',
+      purchaseLimit: { type: 'monthly', count: 2 },
+      unlockRequirement: 'consecutive_two_weeks_full_attendance',
+      description: '需满足"连续两周打卡全勤"才可兑换。顶级消费（约30元额度）。',
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'item_buffet',
+      name: '吃自助餐',
+      icon: '🍽️',
+      points: 140,
+      category: 'weekend_activity',
+      purchaseLimit: null,
+      unlockRequirement: null,
+      isWishlistTarget: true,
+      description: '约140元成本。需要每周省吃俭用，攒至少两周才能兑换。',
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'item_toy_20',
+      name: '20元以内玩具',
+      icon: '🎁',
+      points: 20,
+      category: 'toy',
+      purchaseLimit: null,
+      unlockRequirement: null,
+      description: '满足日常小惊喜。',
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'item_toy_50',
+      name: '50元以内玩具',
+      icon: '🎁',
+      points: 50,
+      category: 'toy',
+      purchaseLimit: null,
+      unlockRequirement: null,
+      description: '需要当周稍微克制消费。',
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    },
+    {
+      id: 'item_toy_100',
+      name: '100元以内大玩具',
+      icon: '🎁',
+      points: 100,
+      category: 'toy',
+      purchaseLimit: null,
+      unlockRequirement: null,
+      isWishlistTarget: true,
+      description: '需要长期规划，建立"储蓄账户"。',
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    }
+  ];
+}
+
+function isValidHabits(habits) {
+  return Array.isArray(habits) && habits.length > 0 && habits.every(h =>
+    h && h.id && h.name && h.icon && (h.points !== undefined && h.points !== null)
+  );
+}
+
+function isValidExchangeItems(items) {
+  return Array.isArray(items) && items.length > 0 && items.every(item =>
+    item && item.id && item.name && item.icon && (item.points !== undefined && item.points !== null)
+  );
+}
+
+function migrateOldUserData(userId, childId) {
+  const oldDataTypes = ['habits', 'checkRecords', 'pointsRecords', 'exchangeItems', 'exchangeRecords', 'userInfo'];
+  oldDataTypes.forEach(dataType => {
+    const oldPath = `${userId}_${dataType}`;
+    const newPath = `${userId}_${childId}_${dataType}`;
+    const oldData = readData(oldPath, null);
+    if (oldData !== null && !readData(newPath, null)) {
+      writeData(newPath, oldData);
+    }
+  });
+}
+
 app.get('/api/habits', authenticateToken, (req, res) => {
   const userId = req.user.userId;
-  const habits = readData(getUserDataPath(userId, 'habits'), []);
+  let habits = readData(getUserDataPath(userId, 'habits'), null);
+  if (!isValidHabits(habits)) {
+    habits = getDefaultHabits();
+    writeData(getUserDataPath(userId, 'habits'), habits);
+  }
   res.json({ success: true, data: habits });
 });
 
@@ -205,7 +439,11 @@ app.post('/api/points-records', authenticateToken, (req, res) => {
 
 app.get('/api/exchange-items', authenticateToken, (req, res) => {
   const userId = req.user.userId;
-  const items = readData(getUserDataPath(userId, 'exchangeItems'), []);
+  let items = readData(getUserDataPath(userId, 'exchangeItems'), null);
+  if (!isValidExchangeItems(items)) {
+    items = getDefaultExchangeItems();
+    writeData(getUserDataPath(userId, 'exchangeItems'), items);
+  }
   res.json({ success: true, data: items });
 });
 

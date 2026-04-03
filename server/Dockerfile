@@ -9,4 +9,6 @@ COPY . .
 
 EXPOSE 3003
 
+ENV PORT=3003
+
 CMD ["node", "server.js"]
