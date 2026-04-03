@@ -97,7 +97,7 @@ Page({
     } else if (key === 'about') {
       wx.showModal({
         title: '关于',
-        content: '宝贝习惯养成小程序 v2.0.0\n\n帮助宝贝养成良好的习惯，快乐成长！\n\n纯本地运行，数据安全在您手中',
+        content: '宝贝习惯养成小程序 v1.0.7\n\n帮助宝贝养成良好的习惯，快乐成长！\n\n纯本地运行，数据安全在您手中',
         showCancel: false
       })
     }
