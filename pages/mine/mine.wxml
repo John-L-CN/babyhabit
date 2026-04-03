@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="user-info card">
+    <view class="user-avatar">
+      <image wx:if="{{userInfo.avatar}}" class="avatar-img" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <text wx:else class="avatar-text">{{userInfo.nickname[0]}}</text>
+    </view>
+    <view class="user-detail">
+      <text class="user-name">{{userInfo.nickname}}</text>
+      <text class="user-desc">{{loginStatus}}</text>
+    </view>
+    <view class="login-btn" bindtap="handleLogin">
+      <text class="login-text">{{isLoggedIn ? '登出' : '登录'}}</text>
+    </view>
+  </view>
+
+  <view class="points-card card">
+    <view class="points-left">
+      <text class="points-label">当前积分</text>
+      <text class="points-value">{{totalPoints}}</text>
+    </view>
+    <view class="points-right" bindtap="menuClick" data-key="points">
+      <text class="points-link">查看明细 ›</text>
+    </view>
+  </view>
+
+  <view class="menu-list">
+    <view class="menu-item card" bindtap="menuClick" data-key="points">
+      <view class="menu-left">
+        <text class="menu-icon">💰</text>
+        <text class="menu-title">积分记录</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item card" bindtap="menuClick" data-key="exchange">
+      <view class="menu-left">
+        <text class="menu-icon">🎁</text>
+        <text class="menu-title">兑换记录</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item card" bindtap="menuClick" data-key="settings">
+      <view class="menu-left">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-title">设置</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item card" bindtap="menuClick" data-key="about">
+      <view class="menu-left">
+        <text class="menu-icon">ℹ️</text>
+        <text class="menu-title">关于</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="version-info">
+    <text class="version-text">版本 1.0.0</text>
+  </view>
+</view>

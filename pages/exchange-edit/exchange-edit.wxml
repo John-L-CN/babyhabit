@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="form-section card">
+    <view class="form-item">
+      <text class="label">物品名称</text>
+      <input 
+        class="input" 
+        placeholder="请输入物品名称" 
+        value="{{name}}" 
+        bindinput="onNameInput" 
+        maxlength="20"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">所需积分</text>
+      <input 
+        class="input" 
+        type="number" 
+        placeholder="请输入积分" 
+        value="{{points}}" 
+        bindinput="onPointsInput" 
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">选择图标</text>
+      <view class="icon-grid">
+        <view 
+          class="icon-item {{icon === item ? 'active' : ''}}" 
+          wx:for="{{iconOptions}}" 
+          wx:key="*this"
+          data-icon="{{item}}"
+          bindtap="onIconSelect"
+        >
+          <text class="icon-emoji">{{item}}</text>
+        </view>
+      </view>
+      <view class="icon-preview">
+        <text class="preview-label">当前选择：</text>
+        <text class="preview-icon">{{icon}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-group">
+    <button class="btn btn-primary" bindtap="saveItem">保存</button>
+    <button wx:if="{{itemId}}" class="btn btn-danger" bindtap="deleteItem">删除</button>
+  </view>
+</view>

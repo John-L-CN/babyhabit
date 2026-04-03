@@ -1,0 +1,104 @@
+<view class="container">
+  <view class="header-section">
+    <view class="greeting">
+      <text class="greeting-text">宝贝真棒！🎉</text>
+    </view>
+  </view>
+
+  <view class="stats-card card">
+    <view class="stats-grid">
+      <view class="stat-item">
+        <view class="stat-icon">✨</view>
+        <text class="stat-value">{{totalCheckCount}}</text>
+        <text class="stat-label">总完成次数</text>
+      </view>
+      <view class="stat-item">
+        <view class="stat-icon">☀️</view>
+        <text class="stat-value">{{todayCheckCount}}</text>
+        <text class="stat-label">今日完成</text>
+      </view>
+      <view class="stat-item">
+        <view class="stat-icon">🔥</view>
+        <text class="stat-value">{{currentStreak}}</text>
+        <text class="stat-label">连续打卡</text>
+      </view>
+      <view class="stat-item">
+        <view class="stat-icon">⭐</view>
+        <text class="stat-value">{{totalPoints}}</text>
+        <text class="stat-label">总积分</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="streak-section">
+    <view class="streak-card card">
+      <view class="streak-left">
+        <view class="streak-flame">
+          <text class="flame-icon">🔥</text>
+        </view>
+      </view>
+      <view class="streak-right">
+        <text class="streak-title">连续打卡</text>
+        <text class="streak-days">{{currentStreak}} <text class="streak-unit">天</text></text>
+        <text class="streak-tip">继续保持，你最棒！💪</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">📅 成长日历</text>
+  </view>
+
+  <view class="calendar-card card">
+    <view class="calendar-header">
+      <view class="calendar-nav" bindtap="prevMonth">
+        <text class="nav-icon">‹</text>
+      </view>
+      <view class="calendar-title">
+        <text>{{calendarYear}}年{{calendarMonth}}月</text>
+      </view>
+      <view class="calendar-nav" bindtap="nextMonth">
+        <text class="nav-icon">›</text>
+      </view>
+    </view>
+    <view class="calendar-weekdays">
+      <view class="weekday" wx:for="{{weekDays}}" wx:key="*this">
+        <text>{{item}}</text>
+      </view>
+    </view>
+    <view class="calendar-days">
+      <view 
+        class="day {{item.isEmpty ? 'empty' : ''}} {{item.isToday ? 'today' : ''}} {{item.isChecked ? 'checked' : ''}}" 
+        wx:for="{{calendarData}}" 
+        wx:key="index"
+      >
+        <text wx:if="{{!item.isEmpty}}">{{item.day}}</text>
+      </view>
+    </view>
+    <view class="calendar-legend">
+      <view class="legend-item">
+        <view class="legend-dot today"></view>
+        <text class="legend-text">今天</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot checked"></view>
+        <text class="legend-text">已打卡</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">🏆 成就徽章</text>
+  </view>
+
+  <view class="badges-list">
+    <view class="badge-item card" wx:for="{{badges}}" wx:key="id">
+      <view class="badge-icon {{item.unlocked ? '' : 'locked'}}">{{item.icon}}</view>
+      <text class="badge-name">{{item.name}}</text>
+      <text class="badge-desc">{{item.desc}}</text>
+      <view class="badge-status {{item.unlocked ? 'unlocked' : ''}}">
+        {{item.unlocked ? '已获得' : '未解锁'}}
+      </view>
+    </view>
+  </view>
+</view>

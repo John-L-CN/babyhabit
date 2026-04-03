@@ -1,0 +1,122 @@
+.header-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-bottom: 30rpx;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #FF6B6B;
+  margin-bottom: 8rpx;
+}
+
+.stats-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.stats-divider {
+  width: 2rpx;
+  height: 60rpx;
+  background: #E0E0E0;
+}
+
+.habit-card {
+  margin-bottom: 20rpx;
+}
+
+.habit-card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.habit-icon-big {
+  font-size: 64rpx;
+  margin-right: 24rpx;
+}
+
+.habit-card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.habit-name-big {
+  font-size: 32rpx;
+  color: #333333;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.habit-points-big {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.habit-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  padding: 12rpx 24rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+
+.edit-btn {
+  background: #E3F2FD;
+  color: #1976D2;
+}
+
+.delete-btn {
+  background: #FFEBEE;
+  color: #D32F2F;
+}
+
+.habit-streak {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.streak-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.streak-value {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.add-btn {
+  position: fixed;
+  bottom: 120rpx;
+  right: 40rpx;
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 107, 0.4);
+}
+
+.add-icon {
+  font-size: 64rpx;
+  color: #FFFFFF;
+  line-height: 1;
+}

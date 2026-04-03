@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="points-banner card">
+    <view class="banner-left">
+      <text class="banner-label">可用积分</text>
+      <text class="banner-points">{{totalPoints}}</text>
+    </view>
+    <view class="banner-right">
+      <text class="banner-tip">积分多多，奖励多多！</text>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">兑换商城</text>
+    <view class="header-buttons">
+      <text class="records-btn" bindtap="goToRecords">记录</text>
+      <text class="manage-btn" bindtap="toggleManageMode">{{isManageMode ? '完成' : '管理'}}</text>
+    </view>
+  </view>
+
+  <view class="exchange-grid">
+    <view class="exchange-item card {{isManageMode ? 'manage-mode' : ''}}" wx:for="{{exchangeItems}}" wx:key="id" data-id="{{item.id}}">
+      <view wx:if="{{isManageMode}}" class="item-main">
+        <view class="edit-btn" bindtap="editItem" data-id="{{item.id}}">
+          <text class="edit-icon">✏️</text>
+        </view>
+        <view class="item-icon">{{item.icon}}</view>
+        <text class="item-name">{{item.name}}</text>
+        <view class="item-points">
+          <text class="points-num text-primary">{{item.points}}</text>
+          <text class="points-unit">积分</text>
+        </view>
+      </view>
+      <view wx:else class="item-main" bindtap="exchangeItem" data-id="{{item.id}}">
+        <view class="item-icon">{{item.icon}}</view>
+        <text class="item-name">{{item.name}}</text>
+        <view class="item-points">
+          <text class="points-num text-primary">{{item.points}}</text>
+          <text class="points-unit">积分</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-btn" bindtap="addExchange">
+    <text class="add-icon">+</text>
+  </view>
+</view>

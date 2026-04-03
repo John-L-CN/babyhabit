@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="points-header card">
+    <view class="points-display">
+      <text class="points-label">总积分</text>
+      <text class="points-value">{{totalPoints}}</text>
+    </view>
+  </view>
+
+  <view class="records-section">
+    <view class="section-title card">
+      <text>积分明细</text>
+    </view>
+    
+    <view wx:if="{{pointsRecords.length === 0}}" class="empty-state card">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无积分记录</text>
+    </view>
+    
+    <view class="records-list">
+      <view class="record-item card" wx:for="{{pointsRecords}}" wx:key="id">
+        <view class="record-left">
+          <view class="record-icon {{item.type}}">
+            <text wx:if="{{item.type === 'earn'}}">+</text>
+            <text wx:if="{{item.type === 'spend'}}">-</text>
+          </view>
+          <view class="record-info">
+            <text class="record-desc">{{item.description}}</text>
+            <text class="record-time">{{item.date}} {{item.time}}</text>
+          </view>
+        </view>
+        <view class="record-right">
+          <text class="record-points {{item.type}}">{{item.type === 'earn' ? '+' : '-'}}{{item.points}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

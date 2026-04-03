@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="header-card card fade-in">
+    <view class="welcome">
+      <text class="greeting">你好，{{nickname}}！</text>
+      <text class="date">{{currentDate}}</text>
+    </view>
+    <view class="points-summary">
+      <view class="points-item bounce-in">
+        <text class="points-label">当前积分</text>
+        <text class="points-value">{{totalPoints}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="today-habits card fade-in">
+    <view class="section-header">
+      <text class="section-title">今日打卡</text>
+      <text class="section-more" bindtap="goToHabit">查看全部</text>
+    </view>
+    <view class="habits-list">
+      <view class="habit-item {{item.checked ? 'checked' : ''}}" wx:for="{{todayHabits}}" wx:key="id">
+        <view class="habit-icon">{{item.icon}}</view>
+        <view class="habit-info">
+          <text class="habit-name">{{item.name}}</text>
+          <text class="habit-points">+{{item.points}}积分</text>
+        </view>
+        <view class="habit-check {{item.checked ? 'checked' : ''}} {{checkingId === item.id ? 'checking' : ''}}" bindtap="toggleCheck" data-id="{{item.id}}">
+          <text wx:if="{{item.checked}}">✓</text>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{todayHabits.length === 0}}" class="empty-habits">
+      <text class="empty-text">还没有添加习惯哦~</text>
+      <view class="add-habit-btn" bindtap="goToHabit">
+        <text class="add-btn-text">去添加</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-card card fade-in" bindtap="goToHabit">
+      <view class="action-icon float-animation">📝</view>
+      <text class="action-title">添加习惯</text>
+    </view>
+    <view class="action-card card fade-in" bindtap="goToExchange" style="animation-delay: 0.1s">
+      <view class="action-icon float-animation" style="animation-delay: 0.5s">🎁</view>
+      <text class="action-title">兑换奖励</text>
+    </view>
+  </view>
+</view>

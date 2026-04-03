@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="card form-section">
+    <view class="form-item">
+      <text class="form-label">习惯名称</text>
+      <input class="form-input" placeholder="请输入习惯名称" value="{{name}}" bindinput="onNameInput" maxlength="20" />
+    </view>
+  </view>
+
+  <view class="card form-section">
+    <view class="form-item">
+      <text class="form-label">选择图标</text>
+      <view class="icon-preview">
+        <text class="icon-preview-text">{{icon}}</text>
+      </view>
+      <view class="icon-grid">
+        <view class="icon-item {{item === icon ? 'active' : ''}}" wx:for="{{iconOptions}}" wx:key="*this" data-index="{{index}}" bindtap="onIconSelect">
+          <text class="icon-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card form-section">
+    <view class="form-item">
+      <text class="form-label">积分奖励</text>
+      <view class="points-input-wrapper">
+        <input class="points-input" type="number" placeholder="请输入积分" value="{{points}}" bindinput="onPointsInput" min="1" max="100" />
+        <text class="points-unit">分/次</text>
+      </view>
+    </view>
+    <view class="points-presets">
+      <view class="preset-item {{points === 3 ? 'active' : ''}}" bindtap="onPresetTap" data-points="3">3分</view>
+      <view class="preset-item {{points === 5 ? 'active' : ''}}" bindtap="onPresetTap" data-points="5">5分</view>
+      <view class="preset-item {{points === 8 ? 'active' : ''}}" bindtap="onPresetTap" data-points="8">8分</view>
+      <view class="preset-item {{points === 10 ? 'active' : ''}}" bindtap="onPresetTap" data-points="10">10分</view>
+    </view>
+  </view>
+
+  <view class="btn-group">
+    <button class="btn btn-secondary" bindtap="cancel">取消</button>
+    <button class="btn btn-primary" bindtap="saveHabit">{{habitId ? '保存修改' : '创建习惯'}}</button>
+  </view>
+</view>

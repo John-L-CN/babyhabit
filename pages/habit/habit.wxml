@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="header-info card fade-in">
+    <view class="stats-item">
+      <text class="stats-value">{{habits.length}}</text>
+      <text class="stats-label">习惯总数</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-value">{{todayCompleted}}</text>
+      <text class="stats-label">今日完成</text>
+    </view>
+  </view>
+
+  <view class="habits-list">
+    <view class="habit-card card fade-in" wx:for="{{habits}}" wx:key="id" style="animation-delay: {{index * 0.1}}s">
+      <view class="habit-card-header">
+        <view class="habit-icon-big">{{item.icon}}</view>
+        <view class="habit-card-info">
+          <text class="habit-name-big">{{item.name}}</text>
+          <text class="habit-points-big">每次 +{{item.points}} 积分</text>
+        </view>
+        <view class="habit-actions">
+          <view class="action-btn edit-btn" data-id="{{item.id}}" bindtap="editHabit">编辑</view>
+          <view class="action-btn delete-btn" data-id="{{item.id}}" bindtap="deleteHabit">删除</view>
+        </view>
+      </view>
+      <view class="habit-streak">
+        <text class="streak-label">连续打卡</text>
+        <text class="streak-value text-primary">{{item.streak}} 天</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-btn bounce-in" bindtap="addHabit">
+    <text class="add-icon">+</text>
+  </view>
+</view>

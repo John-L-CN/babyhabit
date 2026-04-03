@@ -1,0 +1,15 @@
+{
+  "name": "babyhabit",
+  "version": "1.0.0",
+  "description": "宝贝习惯养成小程序",
+  "main": "index.js",
+  "scripts": {
+    "convert-icons": "node convert-svg-to-png.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "sharp": "^0.33.0"
+  }
+}
