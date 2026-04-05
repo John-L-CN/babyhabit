@@ -70,9 +70,9 @@
           <text class="habit-name-big">{{item.name}}</text>
           <view class="habit-meta">
             <text class="habit-points-big">⭐ +{{item.points}} 积分</text>
-            <text class="habit-category-tag {{item.category === 'basic' ? 'basic' : 'core'}}">
+            <view class="habit-category-tag {{item.category === 'basic' ? 'basic' : 'core'}}">
               {{item.category === 'basic' ? '基础' : '核心'}}
-            </text>
+            </view>
           </view>
         </view>
         <view class="habit-check-icon">
