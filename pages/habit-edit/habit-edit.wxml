@@ -1,4 +1,31 @@
 <view class="container">
+  <view class="guide-modal" wx:if="{{showGuide}}" bindtap="closeGuide">
+    <view class="guide-modal-content" catchtap>
+      <view class="guide-modal-header">
+        <text class="guide-modal-title">习惯设置指南</text>
+      </view>
+      <scroll-view class="guide-modal-body" scroll-y>
+        <view class="guide-section">
+          <view class="guide-section-title">📋 习惯分类</view>
+          <view class="guide-section-item">• 基础自理：日常生活习惯（刷牙、整理玩具等）</view>
+          <view class="guide-section-item">• 核心提升：学习成长习惯（阅读、学英语等）</view>
+        </view>
+        <view class="guide-section">
+          <view class="guide-section-title">💰 积分建议</view>
+          <view class="guide-section-item">• 基础自理：3-5分/次</view>
+          <view class="guide-section-item">• 核心提升：6-10分/次</view>
+        </view>
+        <view class="guide-section">
+          <view class="guide-section-title">💡 小提示</view>
+          <view class="guide-section-item">积分设置要合理，让孩子有动力但不过于容易</view>
+        </view>
+      </scroll-view>
+      <view class="guide-modal-footer">
+        <button class="guide-modal-btn" bindtap="closeGuide">知道了</button>
+      </view>
+    </view>
+  </view>
+
   <view class="card form-section">
     <view class="form-item">
       <text class="form-label">习惯名称</text>

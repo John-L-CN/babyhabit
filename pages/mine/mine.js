@@ -82,7 +82,11 @@ Page({
 
   menuClick(e) {
     const key = e.currentTarget.dataset.key
-    if (key === 'points') {
+    if (key === 'help') {
+      wx.navigateTo({
+        url: '/pages/guide/guide?mode=help'
+      })
+    } else if (key === 'points') {
       wx.navigateTo({
         url: '/pages/points/points'
       })

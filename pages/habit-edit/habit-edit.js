@@ -15,7 +15,8 @@ Page({
     icon: '🪥',
     points: 5,
     category: 'basic',
-    iconOptions: iconOptions
+    iconOptions: iconOptions,
+    showGuide: false
   },
 
   onLoad(options) {
@@ -35,7 +36,16 @@ Page({
           })
         }
       }
+    } else {
+      if (!storage.isHabitGuideShown()) {
+        this.setData({ showGuide: true })
+        storage.setHabitGuideShown(true)
+      }
     }
+  },
+
+  closeGuide() {
+    this.setData({ showGuide: false })
   },
 
   onNameInput(e) {

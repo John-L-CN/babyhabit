@@ -7,11 +7,20 @@ Page({
     wishlist: [],
     currentGoal: null,
     goalProgress: null,
-    totalPoints: 0
+    totalPoints: 0,
+    showGuide: false
   },
 
   onLoad() {
+    if (!storage.isWishlistGuideShown()) {
+      this.setData({ showGuide: true })
+      storage.setWishlistGuideShown(true)
+    }
     this.loadData()
+  },
+
+  closeGuide() {
+    this.setData({ showGuide: false })
   },
 
   onShow() {

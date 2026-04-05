@@ -19,11 +19,20 @@ Page({
       '🦁', '🐮', '🐷', '🐸',
       '🌟', '⭐', '🌙', '☀️',
       '🌸', '🌺', '🌻', '🌹'
-    ]
+    ],
+    showGuide: false
   },
 
   onLoad() {
+    if (!storage.isChildrenGuideShown()) {
+      this.setData({ showGuide: true })
+      storage.setChildrenGuideShown(true)
+    }
     this.loadData()
+  },
+
+  closeGuide() {
+    this.setData({ showGuide: false })
   },
 
   onShow() {

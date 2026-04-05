@@ -1,4 +1,36 @@
 <view class="container">
+  <view class="guide-modal" wx:if="{{showGuide}}" bindtap="closeGuide">
+    <view class="guide-modal-content" catchtap>
+      <view class="guide-modal-header">
+        <text class="guide-modal-title">心愿单使用指南</text>
+      </view>
+      <scroll-view class="guide-modal-body" scroll-y>
+        <view class="guide-section">
+          <view class="guide-section-title">💝 添加心愿</view>
+          <view class="guide-section-item">• 在商城点击"加入心愿单"</view>
+          <view class="guide-section-item">• 心愿会显示所需积分</view>
+        </view>
+        <view class="guide-section">
+          <view class="guide-section-title">🎯 设为目标</view>
+          <view class="guide-section-item">• 选择一个心愿设为当前目标</view>
+          <view class="guide-section-item">• 目标会在首页显示进度</view>
+        </view>
+        <view class="guide-section">
+          <view class="guide-section-title">📈 进度追踪</view>
+          <view class="guide-section-item">• 实时显示积分进度条</view>
+          <view class="guide-section-item">• 达成目标后可兑换</view>
+        </view>
+        <view class="guide-section">
+          <view class="guide-section-title">💡 小提示</view>
+          <view class="guide-section-item">设置目标能激励孩子坚持打卡</view>
+        </view>
+      </scroll-view>
+      <view class="guide-modal-footer">
+        <button class="guide-modal-btn" bindtap="closeGuide">知道了</button>
+      </view>
+    </view>
+  </view>
+
   <view class="goal-section" wx:if="{{goalProgress}}">
     <view class="section-title">🎯 当前目标</view>
     <view class="goal-card">

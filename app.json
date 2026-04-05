@@ -1,5 +1,6 @@
 {
   "pages": [
+    "pages/guide/guide",
     "pages/home/home",
     "pages/habit/habit",
     "pages/habit-edit/habit-edit",

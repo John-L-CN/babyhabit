@@ -1,0 +1,141 @@
+<view class="guide-container">
+  <swiper 
+    class="guide-swiper" 
+    current="{{currentStep}}" 
+    bindchange="onSwiperChange"
+    duration="300"
+  >
+    <swiper-item>
+      <view class="guide-page">
+        <view class="guide-icon">🌟</view>
+        <view class="guide-title">欢迎来到宝贝习惯养成</view>
+        <view class="guide-subtitle">让好习惯成为孩子最好的礼物</view>
+      </view>
+    </swiper-item>
+    
+    <swiper-item>
+      <view class="guide-page">
+        <view class="guide-title">简单三步，养成好习惯</view>
+        <view class="guide-content">
+          <view class="guide-item">
+            <text class="guide-item-icon">📝</text>
+            <text class="guide-item-text">添加习惯 → 设置习惯和积分</text>
+          </view>
+          <view class="guide-item">
+            <text class="guide-item-icon">✅</text>
+            <text class="guide-item-text">每日打卡 → 孩子完成获得积分</text>
+          </view>
+          <view class="guide-item">
+            <text class="guide-item-icon">🎁</text>
+            <text class="guide-item-text">积分兑换 → 兑换心仪奖励</text>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+    
+    <swiper-item>
+      <view class="guide-page">
+        <view class="guide-title">添加宝贝</view>
+        <view class="guide-content">
+          <view class="guide-item">
+            <text class="guide-item-icon">👶</text>
+            <text class="guide-item-text">添加宝贝：输入名字，选择可爱头像</text>
+          </view>
+          <view class="guide-item">
+            <text class="guide-item-icon">🔄</text>
+            <text class="guide-item-text">切换宝贝：支持多孩家庭，数据独立</text>
+          </view>
+          <view class="guide-item">
+            <text class="guide-item-icon">📊</text>
+            <text class="guide-item-text">每个宝贝有独立的习惯、积分、心愿</text>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+    
+    <swiper-item>
+      <view class="guide-page">
+        <view class="guide-title">设置习惯任务</view>
+        <view class="guide-content">
+          <view class="guide-item">
+            <text class="guide-item-icon">📋</text>
+            <text class="guide-item-text">习惯分类：基础自理（刷牙、整理等）、核心提升（学习、阅读等）</text>
+          </view>
+          <view class="guide-item">
+            <text class="guide-item-icon">💰</text>
+            <text class="guide-item-text">积分奖励：建议基础自理3-5分，核心提升6-10分</text>
+          </view>
+          <view class="guide-item">
+            <text class="guide-item-icon">📅</text>
+            <text class="guide-item-text">每日打卡可获得对应积分</text>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+    
+    <swiper-item>
+      <view class="guide-page">
+        <view class="guide-title">设置兑换商品</view>
+        <view class="guide-content">
+          <view class="guide-item">
+            <text class="guide-item-icon">🏷️</text>
+            <text class="guide-item-text">商品分类：日常娱乐、奢侈消费、周末活动、玩具</text>
+          </view>
+          <view class="guide-item">
+            <text class="guide-item-icon">🔒</text>
+            <text class="guide-item-text">解锁条件：可设置需完成全勤才能解锁</text>
+          </view>
+          <view class="guide-item">
+            <text class="guide-item-icon">📊</text>
+            <text class="guide-item-text">购买限制：可设置每周/每月购买次数上限</text>
+          </view>
+          <view class="guide-item">
+            <text class="guide-item-icon">💡</text>
+            <text class="guide-item-text">合理设置可培养孩子延迟满足能力</text>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+    
+    <swiper-item>
+      <view class="guide-page">
+        <view class="guide-title">心愿单与目标进度</view>
+        <view class="guide-content">
+          <view class="guide-item">
+            <text class="guide-item-icon">💝</text>
+            <text class="guide-item-text">添加心愿：从商城添加心仪商品到心愿单</text>
+          </view>
+          <view class="guide-item">
+            <text class="guide-item-icon">🎯</text>
+            <text class="guide-item-text">设为目标：选择一个心愿作为当前目标</text>
+          </view>
+          <view class="guide-item">
+            <text class="guide-item-icon">📈</text>
+            <text class="guide-item-text">进度追踪：实时显示积分进度，激励孩子坚持</text>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+    
+    <swiper-item>
+      <view class="guide-page">
+        <view class="guide-title">准备好了吗？</view>
+        <view class="guide-subtitle">先添加一个宝贝，开始习惯养成之旅吧！</view>
+        <button class="guide-btn" bindtap="startUsing" wx:if="{{!isHelpMode}}">立即开始</button>
+        <button class="guide-btn" bindtap="goBack" wx:else>返回</button>
+      </view>
+    </swiper-item>
+  </swiper>
+  
+  <view class="guide-dots">
+    <view 
+      wx:for="{{steps}}" 
+      wx:key="index" 
+      class="guide-dot {{currentStep === index ? 'active' : ''}}"
+    ></view>
+  </view>
+  
+  <view class="guide-skip" wx:if="{{!isHelpMode && currentStep < steps - 1}}" bindtap="skipGuide">
+    跳过
+  </view>
+</view>

@@ -46,7 +46,8 @@ Page({
     purchaseLimitCount: 1,
     purchaseLimitTypeOptions,
     description: '',
-    iconOptions: iconOptions
+    iconOptions: iconOptions,
+    showGuide: false
   },
 
   onLoad(options) {
@@ -55,7 +56,16 @@ Page({
         itemId: options.id
       })
       this.loadExchangeItem()
+    } else {
+      if (!storage.isExchangeGuideShown()) {
+        this.setData({ showGuide: true })
+        storage.setExchangeGuideShown(true)
+      }
     }
+  },
+
+  closeGuide() {
+    this.setData({ showGuide: false })
   },
 
   loadExchangeItem() {

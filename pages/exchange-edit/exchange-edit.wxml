@@ -1,4 +1,39 @@
 <view class="container">
+  <view class="guide-modal" wx:if="{{showGuide}}" bindtap="closeGuide">
+    <view class="guide-modal-content" catchtap>
+      <view class="guide-modal-header">
+        <text class="guide-modal-title">商品设置指南</text>
+      </view>
+      <scroll-view class="guide-modal-body" scroll-y>
+        <view class="guide-section">
+          <view class="guide-section-title">🏷️ 商品分类</view>
+          <view class="guide-section-item">• 日常娱乐：看电视、玩游戏等</view>
+          <view class="guide-section-item">• 奢侈消费：糖果、零食等</view>
+          <view class="guide-section-item">• 周末活动：游乐园、电影等</view>
+          <view class="guide-section-item">• 玩具：实物奖励</view>
+        </view>
+        <view class="guide-section">
+          <view class="guide-section-title">🔒 解锁条件</view>
+          <view class="guide-section-item">• 无需解锁：随时可兑换</view>
+          <view class="guide-section-item">• 上周全勤：需上周完成全勤才能解锁</view>
+          <view class="guide-section-item">• 连续两周全勤：需连续两周全勤才能解锁</view>
+        </view>
+        <view class="guide-section">
+          <view class="guide-section-title">📊 购买限制</view>
+          <view class="guide-section-item">• 可设置每周/每月购买次数上限</view>
+          <view class="guide-section-item">• 例如：看电视每周限2次</view>
+        </view>
+        <view class="guide-section">
+          <view class="guide-section-title">💡 小提示</view>
+          <view class="guide-section-item">合理设置限制，培养孩子延迟满足能力</view>
+        </view>
+      </scroll-view>
+      <view class="guide-modal-footer">
+        <button class="guide-modal-btn" bindtap="closeGuide">知道了</button>
+      </view>
+    </view>
+  </view>
+
   <view class="card form-section">
     <view class="form-item">
       <text class="form-label">物品名称</text>

@@ -1,4 +1,36 @@
 <view class="container">
+  <view class="guide-modal" wx:if="{{showGuide}}" bindtap="closeGuide">
+    <view class="guide-modal-content" catchtap>
+      <view class="guide-modal-header">
+        <text class="guide-modal-title">宝贝管理指南</text>
+      </view>
+      <scroll-view class="guide-modal-body" scroll-y>
+        <view class="guide-section">
+          <view class="guide-section-title">👶 添加宝贝</view>
+          <view class="guide-section-item">• 输入宝贝名字</view>
+          <view class="guide-section-item">• 选择可爱头像或上传照片</view>
+        </view>
+        <view class="guide-section">
+          <view class="guide-section-title">🔄 切换宝贝</view>
+          <view class="guide-section-item">• 点击宝贝卡片切换</view>
+          <view class="guide-section-item">• 切换后显示该宝贝的数据</view>
+        </view>
+        <view class="guide-section">
+          <view class="guide-section-title">📊 数据独立</view>
+          <view class="guide-section-item">• 每个宝贝有独立的习惯、积分、心愿</view>
+          <view class="guide-section-item">• 适合多孩家庭使用</view>
+        </view>
+        <view class="guide-section">
+          <view class="guide-section-title">💡 小提示</view>
+          <view class="guide-section-item">建议为每个孩子创建独立账户</view>
+        </view>
+      </scroll-view>
+      <view class="guide-modal-footer">
+        <button class="guide-modal-btn" bindtap="closeGuide">知道了</button>
+      </view>
+    </view>
+  </view>
+
   <view class="header">
     <text class="title">我的宝贝们</text>
     <button class="add-btn" bindtap="showAddChildDialog">

@@ -8,7 +8,16 @@ App({
     setTimeout(() => {
       storage.initializeApp()
       this.loadTotalPoints()
+      this.checkFirstLaunch()
     }, 100)
+  },
+  
+  checkFirstLaunch() {
+    if (!storage.isGuideCompleted()) {
+      wx.redirectTo({
+        url: '/pages/guide/guide'
+      })
+    }
   },
   
   onShow() {

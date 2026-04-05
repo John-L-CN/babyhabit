@@ -548,6 +548,91 @@ const getMonthKey = (date = new Date()) => {
   return `${date.getFullYear()}_${date.getMonth() + 1}`
 }
 
+const isGuideCompleted = () => {
+  try {
+    return wx.getStorageSync('guideCompleted') || false
+  } catch (e) {
+    console.error('读取引导状态失败', e)
+    return false
+  }
+}
+
+const setGuideCompleted = (completed) => {
+  try {
+    wx.setStorageSync('guideCompleted', completed)
+  } catch (e) {
+    console.error('保存引导状态失败', e)
+  }
+}
+
+const isHabitGuideShown = () => {
+  try {
+    return wx.getStorageSync('habitGuideShown') || false
+  } catch (e) {
+    console.error('读取习惯引导状态失败', e)
+    return false
+  }
+}
+
+const setHabitGuideShown = (shown) => {
+  try {
+    wx.setStorageSync('habitGuideShown', shown)
+  } catch (e) {
+    console.error('保存习惯引导状态失败', e)
+  }
+}
+
+const isExchangeGuideShown = () => {
+  try {
+    return wx.getStorageSync('exchangeGuideShown') || false
+  } catch (e) {
+    console.error('读取商品引导状态失败', e)
+    return false
+  }
+}
+
+const setExchangeGuideShown = (shown) => {
+  try {
+    wx.setStorageSync('exchangeGuideShown', shown)
+  } catch (e) {
+    console.error('保存商品引导状态失败', e)
+  }
+}
+
+const isWishlistGuideShown = () => {
+  try {
+    return wx.getStorageSync('wishlistGuideShown') || false
+  } catch (e) {
+    console.error('读取心愿单引导状态失败', e)
+    return false
+  }
+}
+
+const setWishlistGuideShown = (shown) => {
+  try {
+    wx.setStorageSync('wishlistGuideShown', shown)
+  } catch (e) {
+    console.error('保存心愿单引导状态失败', e)
+  }
+}
+
+const isChildrenGuideShown = () => {
+  try {
+    return wx.getStorageSync('childrenGuideShown') || false
+  } catch (e) {
+    console.error('读取宝贝管理引导状态失败', e)
+    return false
+  }
+}
+
+const setChildrenGuideShown = (shown) => {
+  try {
+    wx.setStorageSync('childrenGuideShown', shown)
+  } catch (e) {
+    console.error('保存宝贝管理引导状态失败', e)
+  }
+}
+
 module.exports = {
   formatDate,
   getChildren,
@@ -567,5 +652,15 @@ module.exports = {
   ensureChildDataInitialized,
   initializeApp,
   getWeekRange,
-  getMonthKey
+  getMonthKey,
+  isGuideCompleted,
+  setGuideCompleted,
+  isHabitGuideShown,
+  setHabitGuideShown,
+  isExchangeGuideShown,
+  setExchangeGuideShown,
+  isWishlistGuideShown,
+  setWishlistGuideShown,
+  isChildrenGuideShown,
+  setChildrenGuideShown
 }

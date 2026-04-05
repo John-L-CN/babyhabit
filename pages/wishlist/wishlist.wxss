@@ -210,3 +210,86 @@
   color: #999;
   font-size: 28rpx;
 }
+
+.guide-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guide-modal-content {
+  width: 85%;
+  max-height: 80vh;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-modal-header {
+  padding: 32rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+}
+
+.guide-modal-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+
+.guide-modal-body {
+  padding: 32rpx;
+  max-height: 50vh;
+}
+
+.guide-section {
+  margin-bottom: 32rpx;
+}
+
+.guide-section:last-child {
+  margin-bottom: 0;
+}
+
+.guide-section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.guide-section-item {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.8;
+  padding-left: 16rpx;
+}
+
+.guide-modal-footer {
+  padding: 24rpx 32rpx;
+  border-top: 1rpx solid #EEE;
+}
+
+.guide-modal-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 44rpx;
+  border: none;
+}
+
+.guide-modal-btn::after {
+  border: none;
+}
