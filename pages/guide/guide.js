@@ -16,6 +16,12 @@ Page({
         isHelpMode: true
       })
     } else {
+      if (storage.isGuideCompleted()) {
+        wx.switchTab({
+          url: '/pages/home/home'
+        })
+        return
+      }
       this.setData({
         isHelpMode: false
       })
