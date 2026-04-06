@@ -1,25 +1,5 @@
 <view class="container">
   <view class="section card">
-    <view class="section-title">个人信息</view>
-    
-    <view class="form-item" bindtap="chooseAvatar">
-      <view class="form-label">头像</view>
-      <view class="form-value avatar-wrapper">
-        <image class="avatar" src="{{userInfo.avatar || ''}}" mode="aspectFill"></image>
-        <text class="edit-text">点击更换 ›</text>
-      </view>
-    </view>
-    
-    <view class="form-item" bindtap="editNickname">
-      <view class="form-label">昵称</view>
-      <view class="form-value">
-        <text>{{userInfo.nickname}}</text>
-        <text class="edit-text">点击修改 ›</text>
-      </view>
-    </view>
-  </view>
-  
-  <view class="section card">
     <view class="section-title">数据管理</view>
     
     <view class="form-item danger" bindtap="resetData">
