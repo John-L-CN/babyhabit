@@ -1,13 +1,4 @@
 <view class="container">
-  <view class="child-selector" wx:if="{{currentChild}}" bindtap="openChildManager">
-    <view class="child-avatar">
-      <image wx:if="{{currentChild.avatar && (currentChild.avatar.indexOf('http') === 0 || currentChild.avatar.indexOf('tmp') === 0)}}" src="{{currentChild.avatar}}" class="avatar-image" mode="aspectFill"></image>
-      <text wx:else>{{currentChild.avatar || '👶'}}</text>
-    </view>
-    <text class="child-name">{{currentChild.name}}</text>
-    <text class="child-arrow">›</text>
-  </view>
-
   <view class="points-card card">
     <view class="points-left">
       <text class="points-label">当前积分</text>
