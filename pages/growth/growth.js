@@ -29,6 +29,7 @@ Page({
 
   onShow() {
     this.loadStats()
+    this.updateCalendar()
   },
 
   initCalendar() {
@@ -55,6 +56,7 @@ Page({
     const totalDays = lastDay.getDate()
     
     const checkRecords = ctx.getData('checkRecords', [])
+    const today = storage.formatDate(new Date())
     
     const calendarData = []
     for (let i = 0; i < startWeekDay; i++) {
@@ -65,11 +67,13 @@ Page({
       const dateStr = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`
       const dayRecords = checkRecords.filter(r => r.date === dateStr)
       const hasCheck = dayRecords.length > 0
+      const isToday = dateStr === today
       
       calendarData.push({
         day,
         date: dateStr,
-        hasCheck
+        hasCheck,
+        isToday
       })
     }
     

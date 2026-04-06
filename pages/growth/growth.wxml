@@ -77,7 +77,7 @@
     </view>
     <view class="calendar-days">
       <view 
-        class="day {{item.empty ? 'empty' : ''}} {{item.hasCheck ? 'checked' : ''}}" 
+        class="day {{item.empty ? 'empty' : ''}} {{item.isToday ? 'today' : ''}} {{item.hasCheck ? 'checked' : ''}}" 
         wx:for="{{calendarData}}" 
         wx:key="index"
       >

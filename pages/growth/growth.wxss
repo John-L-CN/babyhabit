@@ -243,9 +243,10 @@
 }
 
 .day.today {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #ffffff;
+  border: 4rpx solid #667eea;
+  color: #667eea;
   font-weight: 700;
+  box-sizing: border-box;
 }
 
 .day.checked {

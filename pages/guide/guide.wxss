@@ -125,7 +125,7 @@
 
 .guide-skip {
   position: absolute;
-  top: 80rpx;
+  top: 160rpx;
   right: 40rpx;
   font-size: 28rpx;
   color: #999;

@@ -5,11 +5,9 @@ App({
   onLaunch() {
     console.log('宝贝习惯养成小程序启动')
     
-    setTimeout(() => {
-      storage.initializeApp()
-      this.loadTotalPoints()
-      this.checkFirstLaunch()
-    }, 100)
+    storage.initializeApp()
+    this.loadTotalPoints()
+    this.checkFirstLaunch()
   },
   
   checkFirstLaunch() {
