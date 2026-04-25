@@ -13,7 +13,8 @@
     "pages/settings/settings",
     "pages/children/children",
     "pages/wishlist/wishlist",
-    "pages/goal/goal"
+    "pages/goal/goal",
+    "pages/admin/admin"
   ],
   "window": {
     "backgroundTextStyle": "light",

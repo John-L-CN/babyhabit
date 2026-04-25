@@ -44,6 +44,13 @@
       </view>
       <text class="menu-arrow">›</text>
     </view>
+    <view class="menu-item card" bindtap="menuClick" data-key="admin">
+      <view class="menu-left">
+        <text class="menu-icon">👑</text>
+        <text class="menu-title">管理员</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
     <view class="menu-item card" bindtap="menuClick" data-key="settings">
       <view class="menu-left">
         <text class="menu-icon">⚙️</text>

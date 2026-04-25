@@ -1,0 +1,98 @@
+<view class="container">
+  <view class="child-tabs" wx:if="{{children.length > 1}}">
+    <view 
+      class="child-tab {{currentChildId === item.id ? 'active' : ''}}" 
+      wx:for="{{children}}" 
+      wx:key="id"
+      bindtap="switchChild"
+      data-id="{{item.id}}"
+    >
+      <text>{{item.avatar || '👶'}}</text>
+      <text class="tab-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="current-info card">
+    <view class="info-row">
+      <text class="info-label">当前宝贝</text>
+      <text class="info-value">{{currentChild.name}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">当前积分</text>
+      <text class="info-value points-highlight">{{totalPoints}}</text>
+    </view>
+  </view>
+
+  <view class="operation-section card">
+    <view class="section-title">操作类型</view>
+    <view class="operation-tabs">
+      <view 
+        class="op-tab {{operationType === 'add' ? 'active add' : ''}}" 
+        bindtap="onOperationChange" 
+        data-type="add"
+      >
+        <text class="op-icon">＋</text>
+        <text>增加积分</text>
+      </view>
+      <view 
+        class="op-tab {{operationType === 'subtract' ? 'active subtract' : ''}}" 
+        bindtap="onOperationChange" 
+        data-type="subtract"
+      >
+        <text class="op-icon">－</text>
+        <text>减少积分</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="input-section card">
+    <view class="section-title">积分数量</view>
+    <view class="quick-points">
+      <view class="quick-btn" bindtap="quickPoints" data-points="5">5</view>
+      <view class="quick-btn" bindtap="quickPoints" data-points="10">10</view>
+      <view class="quick-btn" bindtap="quickPoints" data-points="20">20</view>
+      <view class="quick-btn" bindtap="quickPoints" data-points="50">50</view>
+      <view class="quick-btn" bindtap="quickPoints" data-points="100">100</view>
+    </view>
+    <input 
+      class="points-input" 
+      type="number" 
+      placeholder="输入积分数量" 
+      value="{{pointsInput}}" 
+      bindinput="onPointsInput"
+    />
+  </view>
+
+  <view class="input-section card">
+    <view class="section-title">原因（选填）</view>
+    <input 
+      class="reason-input" 
+      placeholder="请输入调整原因" 
+      value="{{reasonInput}}" 
+      bindinput="onReasonInput"
+    />
+  </view>
+
+  <button 
+    class="submit-btn {{operationType === 'add' ? 'btn-add' : 'btn-subtract'}}" 
+    bindtap="submitPoints"
+  >
+    {{operationType === 'add' ? '增加积分' : '减少积分'}}
+  </button>
+
+  <view class="recent-section">
+    <view class="section-title">最近记录</view>
+    <view wx:if="{{pointsRecords.length === 0}}" class="empty-state">
+      <text class="empty-text">暂无积分记录</text>
+    </view>
+    <view class="record-list">
+      <view class="record-item" wx:for="{{pointsRecords}}" wx:key="id">
+        <view class="record-left">
+          <text class="record-desc">{{item.description}}</text>
+          <text class="record-time">{{item.date}}</text>
+        </view>
+        <text class="record-points {{item.type}}">{{item.type === 'earn' ? '+' : '-'}}{{item.points}}</text>
+      </view>
+    </view>
+  </view>
+</view>

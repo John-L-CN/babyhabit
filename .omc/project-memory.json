@@ -1,0 +1,108 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1777078335404,
+  "projectRoot": "d:\\AICode\\babyhabit",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      }
+    ],
+    "frameworks": [],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {
+      "convert-icons": "node convert-svg-to-png.js"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "pages"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "images": {
+      "path": "images",
+      "purpose": null,
+      "fileCount": 20,
+      "lastAccessed": 1777078335297,
+      "keyFiles": [
+        "exchange-active.png",
+        "exchange-active.svg",
+        "exchange.png",
+        "exchange.svg",
+        "growth-active.png"
+      ]
+    },
+    "pages": {
+      "path": "pages",
+      "purpose": "Page components",
+      "fileCount": 0,
+      "lastAccessed": 1777078335298,
+      "keyFiles": []
+    },
+    "server": {
+      "path": "server",
+      "purpose": null,
+      "fileCount": 9,
+      "lastAccessed": 1777078335365,
+      "keyFiles": [
+        "data-store.js",
+        "Dockerfile",
+        "package-lock.json",
+        "package.json",
+        "README.md"
+      ]
+    },
+    "utils": {
+      "path": "utils",
+      "purpose": "Utility functions",
+      "fileCount": 5,
+      "lastAccessed": 1777078335366,
+      "keyFiles": [
+        "api.js",
+        "business.js",
+        "storage.js",
+        "sync.js",
+        "util.js"
+      ]
+    },
+    "server\\data": {
+      "path": "server\\data",
+      "purpose": "Data files",
+      "fileCount": 0,
+      "lastAccessed": 1777078335367,
+      "keyFiles": []
+    },
+    "server\\node_modules": {
+      "path": "server\\node_modules",
+      "purpose": "Dependencies",
+      "fileCount": 1,
+      "lastAccessed": 1777078335368,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [],
+  "userDirectives": []
+}

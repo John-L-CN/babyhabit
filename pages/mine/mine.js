@@ -94,6 +94,10 @@ Page({
       wx.navigateTo({
         url: '/pages/exchange-records/exchange-records'
       })
+    } else if (key === 'admin') {
+      wx.navigateTo({
+        url: '/pages/admin/admin'
+      })
     } else if (key === 'settings') {
       wx.navigateTo({
         url: '/pages/settings/settings'
